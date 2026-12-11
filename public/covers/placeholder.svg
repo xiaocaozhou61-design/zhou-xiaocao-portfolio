@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7C9A4"/>
+      <stop offset="100%" stop-color="#C5E063"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#g)"/>
+  <circle cx="500" cy="80" r="60" fill="none" stroke="#1A1A1A" stroke-width="4" opacity="0.5"/>
+  <rect x="40" y="280" width="120" height="80" fill="#FF6B6B" stroke="#1A1A1A" stroke-width="4" rx="8"/>
+  <text x="40" y="60" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="700" fill="#1A1A1A">PLACEHOLDER</text>
+</svg>
