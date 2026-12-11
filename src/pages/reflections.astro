@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const reflections = [
+  {
+    title: '从执行到操盘',
+    year: '2025 → 2026',
+    desc: '25 年我统筹的是规模化、标准化活动（一日职业体验 34 期、人生故事会 16 期、银川青春行 11 期），重点在"复制 + 优化"。26 年转向战略合作型、创新型项目（抖音黑客松、创造力夏令营），重点在"从 0 到 1 + 跨方协同"。这条进阶路径告诉我：操盘手的核心不是"做得更多"，而是"决策取舍 + 资源调度"。',
+    tags: ['角色进阶', '战略视角']
+  },
+  {
+    title: '数据驱动不足的反思',
+    year: '2025 年终',
+    desc: '"对于问题的分析目前还停留在表面，缺乏数据支撑与有效迭代。有新点子测试之后失败不知道具体的原因，分析时主观要素占比多。"这是我 2025 年终总结里写的话。改进方向：建立核心数据追踪机制、用数据拆解问题与失败原因、建立"测试-分析-迭代"闭环。这条反思成了我 2026 年的工作方法论起点。',
+    tags: ['数据思维', '复盘方法']
+  },
+  {
+    title: '项目管理基础问题',
+    year: '2025 年终',
+    desc: '"在策划项目时，没有基础的教育和项目知识作为铺垫，有时会犯一些错误。"改进：系统学习目标拆解等核心项目管理知识、使用标准化策划模板、从小项目实操积累经验。承认短板 + 给出改进路径，比假装没有短板更有价值。',
+    tags: ['项目管理', '自我认知']
+  },
+  {
+    title: '创造力夏令营的创新密度之痛',
+    year: '2026 年',
+    desc: '一次性叠加了世界观设定、NPC 机制、相遇币体系、多线平行工作坊等大量创新设计，内容饱和度与复杂度偏高。复盘结论：单次活动新增创新点不超过 2 个，遵循"小步迭代、逐步加码"原则。创新不是越多越好，而是"能落地"的创新才有价值。',
+    tags: ['创新克制', '落地优先']
+  },
+  {
+    title: '抖音项目战略 vs 运营的取舍',
+    year: '2026 年',
+    desc: '到场人数 76% 未达运营目标，但战略目标（拿到抖音官方合作）100% 达成。这个案例让我学会：当资源有限时，要明确"哪个目标更重要"，避免为了表面好看而稀释战略价值。同时沉淀招募端、门槛端、风控端、合作端的四类优化方案。',
+    tags: ['战略优先级', '目标取舍']
+  },
+  {
+    title: '活动运营的核心逻辑：需求匹配',
+    year: '2025 年洞察',
+    desc: '"青年活动的高满意度源于需求-供给的精准匹配。比如职业体验中『握福饼助手』等岗位因体验感强、成果可视化成为核心引流岗，人生故事会因聚焦青年亲密关系、职业规划等痛点话题获得高共鸣。"这条洞察成了我所有活动策划的底层逻辑。',
+    tags: ['方法论', '用户洞察']
+  }
+];
+---
+
+<Layout title="反思专栏 · 周小草作品集">
+  <section class="page-header">
+    <div class="container">
+      <div class="eyebrow">反思专栏</div>
+      <h1 class="display-2">不只是做完，还要想清楚</h1>
+      <p class="text-muted page-desc">
+        从每个项目里提炼出来的思考。不避短板、不夸成果。HR 最稀缺的，是会反思的执行者。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="timeline">
+        {reflections.map((r, i) => (
+          <div class="timeline-item">
+            <div class="timeline-dot">{String(i + 1).padStart(2, '0')}</div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-year">{r.year}</span>
+                {r.tags.map((t) => (
+                  <span class="timeline-tag">{t}</span>
+                ))}
+              </div>
+              <h2 class="title-2 timeline-title">{r.title}</h2>
+              <p class="timeline-text">{r.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding: 80px 0 60px;
+    border-bottom: var(--border-w) solid var(--color-text);
+  }
+
+  .page-desc {
+    margin-top: 12px;
+    font-size: 1rem;
+    max-width: 720px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-text);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -60px;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--color-lime);
+    border: var(--border-w) solid var(--color-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .timeline-content {
+    padding: 24px;
+    background: #fff;
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .timeline-year {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+    background: var(--color-sage);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: var(--border-w) solid var(--color-text);
+  }
+
+  .timeline-tag {
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+  }
+
+  .timeline-title {
+    margin-bottom: 12px;
+    color: var(--color-text);
+  }
+
+  .timeline-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 768px) {
+    .timeline {
+      padding-left: 40px;
+    }
+    .timeline::before {
+      left: 14px;
+    }
+    .timeline-dot {
+      left: -40px;
+      width: 32px;
+      height: 32px;
+      font-size: 0.75rem;
+    }
+  }
+</style>

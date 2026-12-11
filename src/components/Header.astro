@@ -1,0 +1,140 @@
+---
+const navItems = [
+  { href: '/projects', label: '项目' },
+  { href: '/works', label: '内容与传播' },
+  { href: '/about', label: '关于我' }
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo-script" aria-label="xiaocao 首页">
+      xiaocao<span class="logo-dot">.</span>
+    </a>
+    <nav class="nav-box" aria-label="主导航">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: isActive(item.href) }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 243, 239, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: header-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes header-in {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      animation: none;
+    }
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* 左上角手写 logo */
+  .logo-script {
+    font-family: var(--font-script);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-blue);
+    letter-spacing: -0.01em;
+    transition: transform 0.2s ease;
+  }
+
+  .logo-script:hover {
+    transform: rotate(-3deg) scale(1.04);
+  }
+
+  .logo-dot {
+    color: var(--color-text);
+  }
+
+  /* 右上角白色导航盒 */
+  .nav-box {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid rgba(20, 20, 20, 0.08);
+    border-radius: 3px;
+    padding: 6px 8px;
+    box-shadow: 0 1px 0 rgba(20, 20, 20, 0.04);
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    border-radius: 2px;
+    transition: color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-blue);
+  }
+
+  .nav-link.active {
+    color: var(--color-blue);
+  }
+
+  /* 当前页：手绘波浪下划线 */
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 1px;
+    height: 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%231B44E0' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      padding: 14px 16px;
+    }
+    .logo-script {
+      font-size: 1.7rem;
+    }
+    .nav-box {
+      padding: 4px;
+    }
+    .nav-link {
+      padding: 6px 9px;
+      font-size: 0.78rem;
+    }
+  }
+</style>

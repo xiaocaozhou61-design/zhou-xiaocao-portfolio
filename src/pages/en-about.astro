@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteInfo } from '../data/site';
+---
+
+<Layout title="About · Zhou Xiaocao" description="Zhou Xiaocao - Youth Event Operations">
+  <section class="en-hero">
+    <div class="container">
+      <div class="eyebrow">About</div>
+      <h1 class="display-2">Hi, I'm {siteInfo.nameEn}.</h1>
+      <p class="en-tagline">{siteInfo.taglineEn}</p>
+      <p class="en-positioning">{siteInfo.positioningEn}</p>
+
+      <div class="en-bio">
+        <p>
+          I'm a project manager at a non-profit focused on university student career education in Yinchuan, Northwest China.
+          Over 2 years, I've grown from executor to operator — running 70+ events and serving 1,500+ students.
+        </p>
+        <p>
+          In 2025, I led scaled, standardized programs (career experience days, life story salons, industry tours).
+          In 2026, I shifted to coordinating strategic and innovation projects (Douyin AI hackathon, immersive creativity summer camp).
+        </p>
+        <p>
+          I'm now seeking roles in project management, learning & development, content operations, or visual design.
+          Open to both commercial and non-profit organizations.
+        </p>
+      </div>
+
+      <div class="en-stats">
+        <div class="en-stat">
+          <div class="en-stat-value">70+</div>
+          <div class="en-stat-label">Events Led / Coordinated</div>
+        </div>
+        <div class="en-stat">
+          <div class="en-stat-value">1,500+</div>
+          <div class="en-stat-label">Students Served</div>
+        </div>
+        <div class="en-stat">
+          <div class="en-stat-value">49</div>
+          <div class="en-stat-label">Partner Shops & Companies</div>
+        </div>
+        <div class="en-stat">
+          <div class="en-stat-value">2 yrs</div>
+          <div class="en-stat-label">Experience</div>
+        </div>
+      </div>
+
+      <div class="en-cta">
+        <a href="/" class="btn btn-secondary">中文版作品集 →</a>
+        <a href="/resume.pdf" download class="btn btn-primary">Download Resume</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .en-hero {
+    padding: 120px 0 80px;
+    border-bottom: var(--border-w) solid var(--color-text);
+    background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  }
+
+  .en-tagline {
+    font-size: 1.5rem;
+    color: var(--color-text-secondary);
+    margin-top: 12px;
+  }
+
+  .en-positioning {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-top: 8px;
+  }
+
+  .en-bio {
+    margin-top: 32px;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .en-bio p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  .en-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    padding: 24px 0;
+    border-top: var(--border-w) solid var(--color-text);
+    border-bottom: var(--border-w) solid var(--color-text);
+  }
+
+  .en-stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1;
+  }
+
+  .en-stat-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .en-cta {
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .en-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

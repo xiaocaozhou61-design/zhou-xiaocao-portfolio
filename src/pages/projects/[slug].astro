@@ -1,0 +1,491 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject, projects } from '../../data/projects';
+import { roleMap, capabilities } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({
+    params: { slug: p.slug }
+  }));
+}
+
+const { slug } = Astro.params;
+const project = getProject(slug);
+
+if (!project) {
+  throw new Error(`Project not found: ${slug}`);
+}
+
+const role = roleMap[project.role];
+const projectCaps = project.capabilities
+  .map((c) => capabilities.find((cap) => cap.slug === c))
+  .filter(Boolean);
+
+// 上下项目导航
+const idx = projects.findIndex((p) => p.slug === slug);
+const prev = idx > 0 ? projects[idx - 1] : null;
+const next = idx < projects.length - 1 ? projects[idx + 1] : null;
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline}>
+  <article class="project-detail">
+    <!-- Hero -->
+    <header class="project-hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <a href="/projects" class="back-link">← 返回项目列表</a>
+          <div class="project-meta-bar">
+            <span class="tag" style={`background:${role.color};`}>{role.label}</span>
+            <span class="text-tertiary">{project.year}</span>
+          </div>
+          <h1 class="display-2 project-name">{project.name}</h1>
+          <p class="project-tagline">{project.tagline}</p>
+          <div class="project-metrics-large">
+            {project.metrics.map((m) => (
+              <div class="metric-large">
+                <div class="metric-large-value">{m.value}</div>
+                <div class="metric-large-label">{m.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="hero-cover">
+          <img src={project.cover} alt={project.name} loading="eager" />
+        </div>
+      </div>
+    </header>
+
+    <div class="container project-body">
+      <!-- 背景与目标 -->
+      {project.background && (
+        <section class="project-section">
+          <div class="eyebrow">背景</div>
+          <p class="project-paragraph">{project.background}</p>
+          {project.goal && (
+            <div class="project-callout">
+              <div class="callout-label">目标</div>
+              <p>{project.goal}</p>
+            </div>
+          )}
+        </section>
+      )}
+
+      <!-- 我的角色与职责 -->
+      {project.responsibilities && (
+        <section class="project-section">
+          <div class="eyebrow">我的角色</div>
+          <ul class="project-list">
+            {project.responsibilities.map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- 关键动作 -->
+      {project.keyActions && (
+        <section class="project-section">
+          <div class="eyebrow">关键动作</div>
+          <ol class="project-steps">
+            {project.keyActions.map((a, i) => (
+              <li>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{a}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <!-- 成果 -->
+      {project.results && (
+        <section class="project-section project-results">
+          <div class="eyebrow">成果</div>
+          <ul class="project-results-list">
+            {project.results.map((r) => (
+              <li><span class="result-bullet">✓</span> {r}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- 反思 -->
+      {project.reflection && project.reflection.length > 0 && (
+        <section class="project-section project-reflection">
+          <div class="eyebrow">反思与优化</div>
+          <ul class="reflection-list">
+            {project.reflection.map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- 资产沉淀 -->
+      {project.assets && project.assets.length > 0 && (
+        <section class="project-section">
+          <div class="eyebrow">沉淀资产</div>
+          <div class="assets-grid">
+            {project.assets.map((a) => (
+              <div class="asset-card">
+                <div class="asset-type">{a.type.toUpperCase()}</div>
+                <div class="asset-name">{a.name}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- 能力标签 -->
+      <section class="project-section project-caps">
+        <div class="eyebrow">相关能力</div>
+        <div class="caps-row">
+          {projectCaps.map((c) => (
+            <a href={`/capabilities#${c.slug}`} class="cap-pill" style={`border-color:${c.color};`}>
+              {c.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 上下项目导航 -->
+      <nav class="project-nav">
+        {prev && (
+          <a href={`/projects/${prev.slug}`} class="nav-prev">
+            <span class="nav-label">← 上一个</span>
+            <span class="nav-title">{prev.name}</span>
+          </a>
+        )}
+        {next && (
+          <a href={`/projects/${next.slug}`} class="nav-next">
+            <span class="nav-label">下一个 →</span>
+            <span class="nav-title">{next.name}</span>
+          </a>
+        )}
+      </nav>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .project-hero {
+    padding: 60px 0 40px;
+    background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+    border-bottom: var(--border-w) solid var(--color-text);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .hero-cover {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(20, 20, 20, 0.18);
+    border: var(--border-w) solid var(--color-text);
+    background: var(--color-bg-alt);
+  }
+
+  .hero-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-cover {
+      order: -1;
+    }
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+  }
+
+  .back-link:hover {
+    color: var(--color-coral);
+  }
+
+  .project-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .project-name {
+    margin-bottom: 16px;
+  }
+
+  .project-tagline {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    max-width: 800px;
+  }
+
+  .project-metrics-large {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: var(--border-w) solid var(--color-text);
+  }
+
+  .metric-large-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1;
+  }
+
+  .metric-large-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  /* 主体内容 */
+  .project-body {
+    padding: 60px 0;
+    max-width: 820px;
+  }
+
+  .project-section {
+    margin-bottom: 48px;
+  }
+
+  .project-section .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .project-paragraph {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  .project-callout {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: var(--color-lime);
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-md);
+  }
+
+  .callout-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .project-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  /* 步骤 */
+  .project-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 16px;
+    background: #fff;
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-md);
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1;
+  }
+
+  /* 成果 */
+  .project-results {
+    background: var(--color-mint);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border: var(--border-w) solid var(--color-text);
+  }
+
+  .project-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-results-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .result-bullet {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 反思 */
+  .project-reflection {
+    background: var(--color-bg-alt);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-coral);
+  }
+
+  .reflection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .reflection-list li {
+    padding-left: 20px;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .reflection-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+    font-size: 0.75rem;
+    top: 6px;
+  }
+
+  /* 资产 */
+  .assets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .asset-card {
+    padding: 20px;
+    background: #fff;
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-md);
+  }
+
+  .asset-type {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--color-coral);
+    margin-bottom: 8px;
+  }
+
+  .asset-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  /* 能力标签 */
+  .caps-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cap-pill {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border: var(--border-w) solid;
+    border-radius: 999px;
+    transition: transform 0.2s ease;
+  }
+
+  .cap-pill:hover {
+    transform: translateY(-2px);
+  }
+
+  /* 项目导航 */
+  .project-nav {
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: var(--border-w) solid var(--color-text);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .project-nav a {
+    padding: 16px 20px;
+    background: #fff;
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s ease;
+  }
+
+  .project-nav a:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-next {
+    text-align: right;
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+</style>

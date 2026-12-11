@@ -1,0 +1,180 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { capabilities } from '../data/site';
+import { projects } from '../data/projects';
+
+const capWithProjects = capabilities.map((cap) => ({
+  ...cap,
+  projects: projects.filter((p) => p.capabilities.includes(cap.slug))
+}));
+---
+
+<Layout title="能力矩阵 · 周小草作品集">
+  <section class="page-header">
+    <div class="container">
+      <div class="eyebrow">能力矩阵</div>
+      <h1 class="display-2">6 个能力维度</h1>
+      <p class="text-muted page-desc">
+        每个能力维度下挂载对应项目作为证据。点击项目可跳转详情。
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    {capWithProjects.map((cap, i) => (
+      <section id={cap.slug} class="cap-block">
+        <div class="cap-header" style={`border-color:${cap.color};`}>
+          <div class="cap-index">{String(i + 1).padStart(2, '0')}</div>
+          <div class="cap-info">
+            <div class="cap-name-en">{cap.nameEn}</div>
+            <h2 class="title-1 cap-name">{cap.name}</h2>
+            <p class="text-muted cap-desc">{cap.desc}</p>
+          </div>
+          <div class="cap-level">
+            <div class="cap-level-num">{cap.level}<span>/5</span></div>
+            <div class="cap-level-bar" style={`background:${cap.color};`}></div>
+          </div>
+        </div>
+        <div class="cap-projects">
+          {cap.projects.map((p) => (
+            <a href={`/projects/${p.slug}`} class="cap-project-card">
+              <div class="cap-project-role" style={`background:${cap.color};`}>{p.year}</div>
+              <div class="cap-project-name">{p.name}</div>
+              <div class="cap-project-tagline text-muted">{p.tagline}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .page-header {
+    padding: 80px 0 60px;
+    border-bottom: var(--border-w) solid var(--color-text);
+  }
+
+  .page-desc {
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+
+  .cap-block {
+    padding: 60px 0;
+    border-bottom: 1px dashed var(--color-border);
+    scroll-margin-top: 80px;
+  }
+
+  .cap-header {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 24px;
+    margin-bottom: 32px;
+    border: var(--border-w) solid;
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+
+  .cap-index {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1;
+  }
+
+  .cap-name-en {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cap-desc {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+  }
+
+  .cap-level {
+    text-align: right;
+  }
+
+  .cap-level-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1;
+  }
+
+  .cap-level-num span {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+  }
+
+  .cap-level-bar {
+    height: 8px;
+    border-radius: 999px;
+    margin-top: 8px;
+    width: 80px;
+  }
+
+  .cap-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .cap-project-card {
+    padding: 20px;
+    background: var(--color-bg);
+    border: var(--border-w) solid var(--color-text);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease;
+  }
+
+  .cap-project-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .cap-project-role {
+    align-self: flex-start;
+    padding: 4px 10px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: var(--border-w) solid var(--color-text);
+  }
+
+  .cap-project-name {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .cap-project-tagline {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .cap-header {
+      grid-template-columns: 50px 1fr;
+      gap: 12px;
+    }
+    .cap-level {
+      grid-column: 1 / -1;
+      text-align: left;
+    }
+  }
+</style>

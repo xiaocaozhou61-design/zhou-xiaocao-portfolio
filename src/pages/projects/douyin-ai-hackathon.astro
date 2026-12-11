@@ -1,0 +1,941 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 黑客松项目专属页：左侧为官方文档原文（未改动），右侧浅黄面板内嵌胶片放映窗，照片像电影一样连续滚动播放
+const project = getProject('douyin-ai-hackathon');
+if (!project) throw new Error('Project not found: douyin-ai-hackathon');
+
+const photos = Array.from({ length: 9 }, (_, i) => `/projects/hackathon/${i + 1}.jpg`);
+
+// 左侧信息栏（文档原文）
+const infoItems = [
+  { label: '项目时间', value: '6 月 6 日至 6 月 7 日' },
+  { label: '项目地点', value: '银川' },
+  { label: '项目角色', value: '项目经理' },
+  { label: '团队规模', value: '4 名志愿者' },
+  { label: '服务规模', value: '61 位参赛者 · 47 位观众' },
+  { label: '用户体验', value: 'NPS 50 分' },
+  { label: '交付结果', value: '2 天赛事零安全事故' },
+  { label: '合作价值', value: '完成首次官方合作交付' }
+];
+
+// 关键行动与成果（文档原文，5 个小标题 + 段落）
+const actions = [
+  {
+    title: '先拆标准 再搭团队',
+    body: '先完成赛事执行与前期筹备的工作拆解，梳理每项工作所需人员和交付物；再基于既有学生工作网络，联系责任心较强的伙伴，清晰沟通项目目标、节奏和职责，完成 4 人志愿者团队搭建。'
+  },
+  {
+    title: '以用户实测修复报名链路',
+    body: '发现社群报名链接无法打开后，与学员管理志愿者亲自从头走完报名流程，根据实操体验修订报名引导。复盘沉淀：外部既定 SOP 上线前仍应进行真实用户路径测试。'
+  },
+  {
+    title: '重组现场空间缓解硬件风险',
+    body: '面对网络和供电条件不足，主动与高校执行老师沟通，额外申请 2 至 3 间空余教室，将参赛者分流。供电问题得到缓解；网络无法根治，参赛者最终使用个人流量完成赛事。'
+  },
+  {
+    title: '平稳处理餐饮质量危机',
+    body: '收到一名学生反馈餐食出现异物后，立即暂停该餐饮商家午间供餐，并在远离主活动区的位置与商家协商，促成商家向学生道歉并提供补偿，避免事件影响现场秩序和赛事进行。'
+  },
+  {
+    title: '建立向上同步机制',
+    body: '对招募不足、场地网络和各类现场突发主动向负责人同步，不再独自承担全部问题；将无法现场解决的事项及时升级，推动共同决策。'
+  }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="hack-page">
+    <!-- 右侧固定浅黄面板：内嵌胶片放映窗 -->
+    <div class="yellow-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`黑客松现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：文档原文内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 项目经理</p>
+          <div class="hero-block">
+            <h1 class="big-title">AI 黑客松</h1>
+            <p class="serif-sub">抖音 AI 创变者计划黑客松联赛银川站</p>
+          </div>
+          <p class="hero-desc">
+            在仅两周筹备、单人起步和多重现场风险并存的条件下，组建执行团队，统筹多方资源，完成品牌合作赛事交付。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            本项目是机构与抖音 AI 创变者计划的首次合作，也是西北地区首场 AI 主题黑客松活动。项目需要在两周内完成高校场地、招募、物料、餐饮、赛事执行与安全保障等全链路筹备；同时达到合作方赛事标准，完成高质量交付，并为后续合作建立基础。
+          </p>
+        </section>
+
+        <!-- 职责与决策权 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责与决策权</div>
+          <ul class="dot-list">
+            {[
+              '拍板活动整体流程、现场动线与场地布置。',
+              '通读并拆解抖音官方 SOP，将报销、物料设计、报名、赛事节点等要求转为可执行任务。',
+              '统筹机构内部宣传、合作发展等职能资源，明确提供方、交付物与时间节点。',
+              '两周内招募并带领 4 名志愿者，分别负责物料、宣传、技术和学员管理。',
+              '在现场对关键风险进行判断、升级沟通和处置。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '时间极紧', rest: '宁夏古尔邦节临近，项目启动时仅剩两周，且前期只有项目经理一人。' },
+              { lead: '报名链路复杂', rest: '官方流程涉及下载飞书、官网报名、入群阅读指南等多个步骤，社群链接还曾失效。' },
+              { lead: '场地条件失真', rest: '现场网络弱、插座不足、可用空间与前期沟通不一致。' },
+              { lead: '突发问题叠加', rest: '餐饮质量、参赛者技术门槛、现场沟通等问题同时出现。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键行动与成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键行动与成果</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目结果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目结果</div>
+          <ul class="result-box">
+            {[
+              '完成 2 天赛事交付，服务 61 位参赛者与 47 位观众，用户 NPS 为 50 分。',
+              '全程零安全事故；现场网络、供电、餐饮与参赛技术支持等问题均未中断赛事。',
+              '完成与抖音官方首次合作交付，形成后续合作与资金支持基础。',
+              '沉淀赛事执行 SOP、风险应对思路、物料模板和多方协作机制。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 复盘与可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">复盘与可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '沟通前置', rest: '发现报名问题后，应更早同步事实、原因和改进动作，避免团队因信息差产生误解。' },
+              { lead: '风险分级', rest: '项目经理应优先处理安全、用户体验和赛事交付等高影响事项；保洁、志愿者福利等可授权事务需设唯一对接人与升级路径。' },
+              { lead: '场地核验', rest: '不能只依赖口头确认。赛前应逐项核验网络、供电、保洁、可用范围、费用边界和一线对接人，并准备空间与设备备选方案。' },
+              { lead: '用户教育', rest: '对于认知门槛较高的 AI 赛事，需要拉长传播周期，通过线上培训、社群答疑和零基础赛道降低参与障碍。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 页尾视频回顾：全宽收尾展示带 -->
+    <section class="video-band">
+      <div class="video-inner">
+        <div class="eyebrow">活动现场 · 视频回顾</div>
+        <div class="recap-wrap">
+          <video
+            class="recap-video"
+            src="/projects/hackathon/recap.mp4"
+            playsinline
+            preload="metadata"
+            aria-label="黑客松活动现场视频回顾"
+          ></video>
+          <button class="recap-play" aria-label="播放视频">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          </button>
+        </div>
+        <div class="recap-controls">
+          <span class="recap-time" data-time="cur">0:00</span>
+          <div class="recap-bar" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="recap-track"></div>
+            <div class="recap-buffered"></div>
+            <div class="recap-fill"></div>
+            <div class="recap-thumb"></div>
+          </div>
+          <span class="recap-time" data-time="dur">0:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最底部：下一个项目 -->
+    <nav class="footer-nav-band">
+      <a href="/projects/creative-summer-camp" class="next-link">
+        <span class="nav-label">下一个项目 →</span>
+        <span class="nav-title">大学生创造力夏令营</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .hack-page {
+    position: relative;
+    --panel-yellow: #f1f4ae; /* 浅黄面板 */
+  }
+
+  /* 固定浅黄面板：右侧半屏，滚动全程保持不变 */
+  .yellow-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-yellow);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：无边框，照片直接在浅黄面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 48s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    /* 正文统一用衬线体（与首屏导语一致），加粗重点保持加粗 */
+    font-family: var(--font-serif);
+  }
+
+  /* 正文统一字号：与首屏导语一致 */
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 蓝色圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 8vw, 7.2rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.92rem, 1.1vw, 1.08rem);
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-blue);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* 关键行动：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 项目结果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定浅黄面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 页尾视频带：全宽收尾，盖过固定浅黄面板 ============ */
+  .video-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: 72px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .video-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .recap-wrap {
+    position: relative;
+  }
+
+  .recap-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(20, 20, 20, 0.16);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  /* 播放按钮：白色圆形，点击开始/暂停 */
+  .recap-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(20, 20, 20, 0.22);
+    transition: transform 0.25s ease, opacity 0.3s ease;
+  }
+
+  .recap-play:hover {
+    transform: scale(1.08);
+  }
+
+  .recap-play svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--color-text);
+    margin-left: 4px;
+  }
+
+  .recap-play.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ============ 自定义进度条 ============ */
+  .recap-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 0 4px;
+  }
+
+  .recap-time {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+  }
+
+  .recap-time:last-child {
+    text-align: right;
+  }
+
+  /* 24px 高的隐形热区，中间 5px 可见轨道 */
+  .recap-bar {
+    position: relative;
+    flex: 1;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none; /* 拖动时不触发页面滚动 */
+  }
+
+  .recap-track,
+  .recap-buffered,
+  .recap-fill {
+    position: absolute;
+    left: 0;
+    height: 5px;
+    border-radius: 999px;
+  }
+
+  .recap-track {
+    right: 0;
+    background: rgba(20, 20, 20, 0.14);
+  }
+
+  .recap-buffered {
+    width: 0;
+    background: rgba(20, 20, 20, 0.22);
+  }
+
+  .recap-fill {
+    width: 0;
+    background: var(--color-blue);
+  }
+
+  .recap-thumb {
+    position: absolute;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-blue);
+    transform: translateX(-50%);
+    transition: transform 0.15s ease;
+    pointer-events: none;
+  }
+
+  .recap-bar:hover .recap-thumb,
+  .recap-bar.dragging .recap-thumb {
+    transform: translateX(-50%) scale(1.2);
+  }
+
+  .recap-bar:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* ============ 左列文字滚动显现：从上方依次下移入场 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 列表子项错峰 */
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .hack-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .yellow-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+
+    .video-band {
+      padding: 48px 20px 64px;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ClientRouter 无刷新换页：astro:page-load 在首次加载和每次换页后都会触发；
+  // 在其他页面运行时查询不到本页元素，自动跳过
+  const initPage = () => {
+  // 左侧文字块进入视口后依次下移入场（只触发一次）
+  const els = document.querySelectorAll('.reveal');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+
+  // 视频播放开关：点击按钮或视频画面切换播放/暂停
+  const recap = document.querySelector('.recap-video');
+  const playBtn = document.querySelector('.recap-play');
+  if (recap && playBtn) {
+    const toggle = () => (recap.paused ? recap.play() : recap.pause());
+    playBtn.addEventListener('click', toggle);
+    recap.addEventListener('click', toggle);
+    recap.addEventListener('play', () => playBtn.classList.add('hidden'));
+    recap.addEventListener('pause', () => playBtn.classList.remove('hidden'));
+  }
+
+  // 自定义进度条：点击/拖动调整播放进度，键盘左右方向键快退/快进 5 秒
+  const bar = document.querySelector('.recap-bar');
+  if (recap && bar) {
+    const fill = bar.querySelector('.recap-fill');
+    const thumb = bar.querySelector('.recap-thumb');
+    const buffered = bar.querySelector('.recap-buffered');
+    const curEl = document.querySelector('[data-time="cur"]');
+    const durEl = document.querySelector('[data-time="dur"]');
+    const fmt = (s) => {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const x = Math.floor(s % 60);
+      return m + ':' + String(x).padStart(2, '0');
+    };
+    const paint = () => {
+      const p = recap.duration ? (recap.currentTime / recap.duration) * 100 : 0;
+      fill.style.width = p + '%';
+      thumb.style.left = p + '%';
+      bar.setAttribute('aria-valuenow', String(Math.round(p)));
+      curEl.textContent = fmt(recap.currentTime);
+    };
+    const paintDur = () => {
+      durEl.textContent = fmt(recap.duration);
+    };
+    const paintBuffer = () => {
+      if (recap.buffered.length && recap.duration) {
+        buffered.style.width = (recap.buffered.end(recap.buffered.length - 1) / recap.duration) * 100 + '%';
+      }
+    };
+    recap.addEventListener('loadedmetadata', () => {
+      paintDur();
+      paint();
+    });
+    recap.addEventListener('timeupdate', paint);
+    recap.addEventListener('progress', paintBuffer);
+
+    const seekFromEvent = (e) => {
+      const r = bar.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (isFinite(recap.duration)) {
+        recap.currentTime = p * recap.duration;
+        paint();
+      }
+    };
+    let dragging = false;
+    bar.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      bar.classList.add('dragging');
+      seekFromEvent(e);
+      try {
+        bar.setPointerCapture(e.pointerId);
+      } catch (_) {
+        /* 指针捕获不可用时仍可点击/拖动跳转 */
+      }
+    });
+    bar.addEventListener('pointermove', (e) => {
+      if (dragging) seekFromEvent(e);
+    });
+    const endDrag = () => {
+      dragging = false;
+      bar.classList.remove('dragging');
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+    bar.addEventListener('keydown', (e) => {
+      if (!isFinite(recap.duration)) return;
+      if (e.key === 'ArrowRight') {
+        recap.currentTime = Math.min(recap.duration, recap.currentTime + 5);
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft') {
+        recap.currentTime = Math.max(0, recap.currentTime - 5);
+        e.preventDefault();
+      } else if (e.key === 'Home') {
+        recap.currentTime = 0;
+        e.preventDefault();
+      } else if (e.key === 'End') {
+        recap.currentTime = recap.duration;
+        e.preventDefault();
+      }
+    });
+    paintDur();
+    paint();
+  }
+  };
+  document.addEventListener('astro:page-load', initPage);
+</script>

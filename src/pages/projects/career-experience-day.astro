@@ -1,0 +1,673 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 一日职业体验项目详情页：左侧为项目文档内容，右侧暖琥珀面板内嵌胶片放映窗
+const project = getProject('career-experience-day');
+if (!project) throw new Error('Project not found: career-experience-day');
+
+// 现场照片（按上传顺序）
+const photos = [
+  '/projects/career-day/1.png',
+  '/projects/career-day/2.jpg',
+  '/projects/career-day/3.jpeg',
+  '/projects/career-day/4.png',
+  '/projects/career-day/5.jpg',
+  '/projects/career-day/6.png',
+  '/projects/career-day/7.jpg',
+  '/projects/career-day/8.jpg'
+];
+
+// 项目信息栏
+const infoItems = [
+  { label: '项目时间', value: '2025 年' },
+  { label: '项目角色', value: '项目统筹' },
+  { label: '合作店铺', value: '24 家' },
+  { label: '举办期数', value: '34 期' },
+  { label: '报名人数', value: '337 人' },
+  { label: '实际参与', value: '204 人' },
+  { label: '学生评分', value: '9.1 分' },
+  { label: '主理人评分', value: '8.7 分' }
+];
+
+// 关键行动
+const actions = [
+  {
+    title: '岗位体系搭建',
+    body: '体验岗位从 24 年的 13 个扩展到 23 个，覆盖更多职业方向，让学生有更丰富的选择。'
+  },
+  {
+    title: '合作店铺分层管理',
+    body: '将 24 家店铺分为长期合作 11 家、短期 12 家、储备 1 家，建立不同的沟通与维护节奏，保障供给稳定。'
+  },
+  {
+    title: '海报模板迭代与 AI 封面',
+    body: '海报模板迭代 8 版，第 47 期起引入 AI 生成封面，提升出图效率与视觉吸引力。'
+  },
+  {
+    title: '传播机制升级',
+    body: '将"朋友圈转发"改为"推文集 5 赞参与"，降低参与门槛，撬动更多自然传播。'
+  },
+  {
+    title: '多渠道宣发',
+    body: '拍摄 3 个体验视频、合作小红书博主、联动银川晚报记者，多触点覆盖目标人群。'
+  }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="career-page">
+    <!-- 右侧固定暖琥珀面板：内嵌胶片放映窗 -->
+    <div class="amber-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`职业体验现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：文档内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 项目统筹</p>
+          <div class="hero-block">
+            <h1 class="big-title">一日职业体验</h1>
+            <p class="serif-sub">34 期 / 24 家店铺，把一日职业体验做成可复制的标准化产品</p>
+          </div>
+          <p class="hero-desc">
+            让大学生通过一日沉浸式体验不同职业岗位，建立对职业的真实认知，触发职业规划思考。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            本项目让大学生通过一日体验不同职业岗位。2025 年体验岗位从 2024 年的 13 个扩展到 23 个，合作店铺从 12 家增长到 24 家。目标是让大学生通过一日沉浸式体验，建立对职业的真实认知，触发职业规划思考。
+          </p>
+        </section>
+
+        <!-- 职责与决策权 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责与决策权</div>
+          <ul class="dot-list">
+            {[
+              '统筹全流程：活动策划、岗位拓展、店铺合作、运营执行、复盘。',
+              '海报模板迭代与传播机制优化。',
+              '内容运营：小红书博主合作、视频拍摄。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '规模化复制', rest: '岗位从 13 个扩展到 23 个、店铺从 12 家到 24 家，如何在体量翻倍的同时保证每一期的体验质量不下降。' },
+              { lead: '传播效率', rest: '小红书平均浏览量仅 100+，需要找到更低成本、更高转化的传播机制。' },
+              { lead: '标准化沉淀', rest: '34 期活动涉及大量重复沟通与执行，需要把经验沉淀为可复制的 SOP。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键行动与成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键行动与成果</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目结果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目结果</div>
+          <ul class="result-box">
+            {[
+              '举办 34 期，报名 337 人，实际参与 204 人。',
+              '学生评分 9.1 / 主理人评分 8.7。',
+              '小红书平均浏览从 100+ 提升到 300+。',
+              '输出 3 份 SOP：店铺合作流程、AI 海报 SOP、企业合作方案。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 复盘与可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">复盘与可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '岗位热度三模型', rest: '沉淀出"新鲜度较高型 / 体验感好型 / 成熟带教型"三类岗位模型。' },
+              { lead: '差异化运营', rest: '三类岗位需要差异化运营，不能一套打法走天下。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 最底部：下一个项目 -->
+    <nav class="footer-nav-band">
+      <a href="/projects/life-story-salon" class="next-link">
+        <span class="nav-label">下一个项目 →</span>
+        <span class="nav-title">人生故事会</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .career-page {
+    position: relative;
+    --panel-amber: #e8c47a; /* 暖琥珀面板（参考图暖色调） */
+  }
+
+  /* 固定暖琥珀面板：右侧半屏，滚动全程保持不变 */
+  .amber-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-amber);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：照片直接在暖琥珀面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 48s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+  }
+
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 琥珀色圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--panel-amber);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.92rem, 1.1vw, 1.08rem);
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-blue);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* 关键行动：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 项目结果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 左列文字滚动显现 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .career-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .amber-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // 左侧文字块进入视口后依次下移入场（只触发一次）
+  const initPage = () => {
+    const els = document.querySelectorAll('.reveal');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+      );
+      els.forEach((el) => io.observe(el));
+    }
+  };
+
+  document.addEventListener('astro:page-load', initPage);
+</script>

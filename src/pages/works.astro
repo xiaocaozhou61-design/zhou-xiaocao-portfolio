@@ -1,0 +1,807 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// 攒劲青年机构账号运营产出的海报作品
+const posters = [
+  { name: '一日职业体验', img: '/works/posters/zanjin-01.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-02.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-03.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-04.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-05.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-06.jpg' },
+  { name: '一日职业体验', img: '/works/posters/zanjin-07.jpg' },
+  { name: '故事会大王', img: '/works/posters/zanjin-08.jpg' },
+  { name: '无忧乡', img: '/works/posters/zanjin-09.jpg' },
+  { name: '一日', img: '/works/posters/zanjin-10.jpg' }
+];
+
+// 首屏椭圆轨道图片：真实作品缩略图 + 透明底贴纸交替，tilt 为各自固定的初始倾斜角
+const orbitItems = [
+  { src: '/works/stickers/act-together.png', kind: 'orbit-sticker', tilt: -7 },
+  { src: '/works/posters/zanjin-01.jpg', kind: 'orbit-thumb', tilt: 5 },
+  { src: '/works/stickers/make-it-happen.png', kind: 'orbit-sticker', tilt: 8 },
+  { src: '/works/posters/zanjin-08.jpg', kind: 'orbit-thumb', tilt: -4 },
+  { src: '/works/stickers/good-things.png', kind: 'orbit-sticker', tilt: -9 },
+  { src: '/works/posters/zanjin-03.jpg', kind: 'orbit-thumb', tilt: 6 },
+  { src: '/works/stickers/small-acts.png', kind: 'orbit-sticker', tilt: 4 },
+  { src: '/works/posters/zanjin-09.jpg', kind: 'orbit-thumb', tilt: -6 },
+  { src: '/works/stickers/fire-symbol.png', kind: 'orbit-sticker', tilt: -5 },
+  { src: '/works/posters/zanjin-05.jpg', kind: 'orbit-thumb', tilt: 7 }
+];
+---
+
+<Layout title="内容与传播 · 周小草作品集">
+  <section class="works-hero" id="orbitHero">
+    <!-- 椭圆轨道上的独立图片（位置由 JS 计算） -->
+    <div class="orbit-stage" aria-hidden="true">
+      {orbitItems.map((it) => (
+        <img
+          class={`orbit-item ${it.kind}`}
+          src={it.src}
+          alt=""
+          data-tilt={it.tilt}
+          draggable="false"
+        />
+      ))}
+    </div>
+
+    <!-- 中央固定标题 -->
+    <div class="hero-center">
+      <h1 class="hero-title-main">内容与传播</h1>
+      <p class="hero-sub">文章、视觉与账号运营</p>
+    </div>
+  </section>
+
+  <!-- ============ 账号运营：两个账号卡片 ============ -->
+  <section class="accounts-section">
+    <div class="accounts-head">
+      <h2 class="hero-title">
+        <span class="line-1">账号运营</span>
+        <span class="line-2">从机构到个人</span>
+      </h2>
+      <p class="hero-hint">三个账号 · 三种身份 · 同一种对内容的较真</p>
+    </div>
+    <div class="container accounts-grid">
+      <!-- 攒劲青年 · 机构账号 -->
+      <article class="acc-card">
+        <div class="acc-shot">
+          <img src="/works/accounts/zanjin.png" alt="攒劲青年小红书账号主页截图" loading="lazy" />
+        </div>
+        <div class="acc-body">
+          <div class="acc-head">
+            <h3 class="acc-name">来自西北的攒劲青年</h3>
+            <span class="acc-tag acc-tag--inst">机构账号运营</span>
+          </div>
+          <p class="acc-bio">库库产出有趣好玩的活动，只为「清清」大学生。</p>
+          <div class="acc-metrics">
+            <div class="acc-metric">
+              <span class="acc-num">622</span>
+              <span class="acc-label">粉丝</span>
+            </div>
+            <div class="acc-metric">
+              <span class="acc-num">910</span>
+              <span class="acc-label">获赞与收藏</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 离线客厅 · 个人实践 -->
+      <article class="acc-card">
+        <div class="acc-shot">
+          <img src="/works/accounts/living-room.png" alt="离线客厅小红书账号主页截图" loading="lazy" />
+        </div>
+        <div class="acc-body">
+          <div class="acc-head">
+            <h3 class="acc-name">离线客厅</h3>
+            <span class="acc-tag acc-tag--self">个人实践</span>
+          </div>
+          <p class="acc-bio">「一个掉线的小窝」，和同频的人探索创意桌游、手作工坊、离线趣玩。</p>
+          <div class="acc-metrics">
+            <div class="acc-metric">
+              <span class="acc-num">1349</span>
+              <span class="acc-label">粉丝</span>
+            </div>
+            <div class="acc-metric">
+              <span class="acc-num">1.7万</span>
+              <span class="acc-label">获赞与收藏</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 女生薄肌bot · 个人实践 -->
+      <article class="acc-card">
+        <div class="acc-shot">
+          <img src="/works/accounts/bo-bot.png" alt="女生薄肌bot小红书账号主页截图" loading="lazy" />
+        </div>
+        <div class="acc-body">
+          <div class="acc-head">
+            <h3 class="acc-name">女生薄肌bot</h3>
+            <span class="acc-tag acc-tag--self">个人实践</span>
+          </div>
+          <p class="acc-bio">一起探索女生运动的乐趣，分享力量训练计划与减脂期餐饮，普通人也能练出舒展好看的体态。</p>
+          <div class="acc-metrics">
+            <div class="acc-metric">
+              <span class="acc-num">4198</span>
+              <span class="acc-label">粉丝</span>
+            </div>
+            <div class="acc-metric">
+              <span class="acc-num">1.2万</span>
+              <span class="acc-label">获赞与收藏</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 海报与物料：弧形轨道轮播 ============ -->
+  <section class="posters-section">
+    <div class="posters-head">
+      <p class="posters-eyebrow">海报与物料</p>
+      <h2 class="posters-title">所见即所得</h2>
+      <p class="posters-hint">悬停海报 · 滚轮滑动浏览</p>
+    </div>
+
+    <div class="arc-carousel" id="arcCarousel">
+      <div class="arc-track">
+        {posters.map((p, i) => (
+          <div
+            class="arc-card"
+            data-name={p.name}
+            style={`--i:${i}`}
+          >
+            <div class="arc-card-paper">
+              <img src={p.img} alt={p.name} loading={i < 3 ? 'eager' : 'lazy'} draggable="false" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .works-hero {
+    position: relative;
+    height: 92vh;
+    min-height: 560px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .orbit-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* 轨道上的独立图片：left/top 为 0，位置由 JS 用 transform 计算 */
+  .orbit-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+    -webkit-user-drag: none;
+  }
+
+  /* 透明底贴纸 */
+  .orbit-sticker {
+    width: clamp(100px, 11.5vw, 155px);
+    height: auto;
+  }
+
+  /* 真实作品缩略图：白边相纸效果 */
+  .orbit-thumb {
+    width: clamp(86px, 8.5vw, 118px);
+    height: auto;
+    background: #fff;
+    padding: 6px;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(20, 20, 20, 0.16);
+  }
+
+  /* 中央固定标题：不随轨道移动，始终在最上层 */
+  .hero-center {
+    position: relative;
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  .hero-title-main {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 10vw, 8rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    letter-spacing: 0.22em;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-title {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  .hero-title .line-1 {
+    font-family: var(--font-sans);
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title .line-2 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2.6rem, 8vw, 6.8rem);
+  }
+
+  .hero-hint {
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* 窄屏：轨道图缩小 */
+  @media (max-width: 720px) {
+    .works-hero { height: 74vh; min-height: 480px; }
+    .orbit-sticker { width: clamp(70px, 19vw, 96px); }
+    .orbit-thumb { width: clamp(58px, 15vw, 78px); }
+  }
+
+  /* ================= 账号运营卡片 ================= */
+  .accounts-section {
+    padding: 12px 0 64px;
+  }
+
+  .accounts-head {
+    text-align: center;
+    padding: 40px 24px 44px;
+  }
+
+  .accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  .acc-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: var(--border-w) solid var(--color-text);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(20, 20, 20, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .acc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 8px 10px 0 rgba(20, 20, 20, 0.12);
+  }
+
+  .acc-shot {
+    background: var(--color-bg-alt);
+    border-bottom: var(--border-w) solid var(--color-text);
+    padding: 14px;
+    aspect-ratio: 16 / 5;
+    display: flex;
+    align-items: center;
+  }
+
+  .acc-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .acc-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 26px;
+  }
+
+  .acc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .acc-name {
+    font-family: var(--font-sans);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 900;
+    color: var(--color-text);
+    line-height: 1.25;
+  }
+
+  .acc-tag {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .acc-tag--inst {
+    background: var(--color-lime);
+    color: var(--color-text);
+  }
+
+  .acc-tag--self {
+    background: var(--color-coral);
+    color: #fff;
+  }
+
+  .acc-bio {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: 20px;
+    min-height: calc(0.95rem * 1.7 * 2);
+  }
+
+  .acc-metrics {
+    display: flex;
+    gap: clamp(20px, 5vw, 48px);
+    padding-top: 18px;
+    margin-top: auto;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .acc-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .acc-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--color-blue);
+    line-height: 1;
+  }
+
+  .acc-label {
+    font-size: 0.78rem;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.04em;
+  }
+
+  /* ================= 海报与物料 区标题 ================= */
+  .posters-section {
+    padding: 24px 0 80px;
+  }
+
+  .posters-head {
+    text-align: center;
+    padding: 24px 24px 8px;
+  }
+
+  .posters-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .posters-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  .posters-hint {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* ================= 弧形轨道轮播 ================= */
+  .arc-carousel {
+    --card-w: 240px;
+    --spacing: 172px;
+    --arc: 24px;
+    --tilt: 9deg;
+    --scale: 0.18;
+    position: relative;
+    width: 100%;
+    height: clamp(500px, 62vh, 620px);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .arc-track {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* 单张海报：绝对定位居中，transform 由 JS 驱动 */
+  .arc-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--card-w);
+    text-decoration: none;
+    color: inherit;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    will-change: transform;
+    -webkit-user-drag: none;
+  }
+
+  .arc-card-paper {
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(20, 20, 20, 0.18);
+    overflow: hidden;
+  }
+
+  .arc-card-paper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  /* 下方标题与入口：固定，不随海报旋转 */
+  .arc-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .arc-caption-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    color: var(--color-text);
+    min-height: 1.4em;
+    transition: opacity 0.25s ease;
+  }
+
+  .arc-caption-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--color-blue);
+    color: #fff;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .arc-caption-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(27, 68, 224, 0.32);
+  }
+
+  .arc-caption-cta svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (min-width: 900px) {
+    .arc-carousel {
+      --card-w: 268px;
+      --spacing: 192px;
+      --arc: 26px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .arc-carousel {
+      --card-w: 288px;
+      --spacing: 206px;
+      --arc: 28px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .accounts-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .arc-carousel {
+      --card-w: 200px;
+      --spacing: 148px;
+      --arc: 22px;
+      height: 440px;
+    }
+    .works-hero {
+      padding: 64px 16px 28px;
+    }
+    .hero-hint {
+      font-size: 0.82rem;
+    }
+    .acc-body {
+      padding: 18px 18px 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arc-card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const carousel = document.getElementById('arcCarousel');
+    if (!carousel) return;
+
+    const track = carousel.querySelector('.arc-track');
+    const cards = Array.from(track.querySelectorAll('.arc-card'));
+    const N = cards.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 状态
+    let offset = 0;          // 当前中心偏移（浮点）
+    let isDragging = false;
+    let startX = 0, startY = 0, startOffset = 0;
+    let lastX = 0, lastTime = 0;
+    let velocity = 0;        // px/frame
+    let rafId = null;
+    let moved = false;
+
+    // 读取 CSS 变量
+    const getVar = (name) => parseFloat(getComputedStyle(carousel).getPropertyValue(name)) || 0;
+
+    // 计算每张卡片的位置并应用 transform
+    function update() {
+      const spacing = getVar('--spacing') || 192;
+      const arc = getVar('--arc') || 30;
+      const tilt = getVar('--tilt') || 9;
+      const scaleAmt = getVar('--scale') || 0.18;
+
+      cards.forEach((card, i) => {
+        let d = i - offset;
+        // 循环包裹到 [-N/2, N/2]
+        d = ((d % N) + N) % N;
+        if (d > N / 2) d -= N;
+
+        const absD = Math.abs(d);
+        const x = d * spacing;
+        const y = arc * d * d;
+        const scale = 1 - scaleAmt * Math.min(absD, 1.6);
+        const rot = -d * tilt;
+        const z = 1000 - Math.round(absD * 10);
+
+        card.style.transform =
+          `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale}) rotate(${rot}deg)`;
+        card.style.zIndex = String(z);
+      });
+    }
+
+    // 惯性 + 吸附
+    function startInertia() {
+      if (reduceMotion) {
+        offset = Math.round(offset);
+        update();
+        return;
+      }
+      const friction = 0.94;
+      const stopVel = 0.2;
+
+      function tick() {
+        if (Math.abs(velocity) > stopVel) {
+          const spacing = getVar('--spacing') || 192;
+          offset -= velocity / spacing;
+          velocity *= friction;
+          update();
+          rafId = requestAnimationFrame(tick);
+        } else {
+          snapTo(Math.round(offset));
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function snapTo(target) {
+      if (reduceMotion) {
+        offset = target;
+        update();
+        return;
+      }
+      function tick() {
+        const diff = target - offset;
+        if (Math.abs(diff) < 0.008) {
+          offset = target;
+          update();
+          return;
+        }
+        offset += diff * 0.2;
+        update();
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // 拖动事件
+    function onPointerDown(e) {
+      isDragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startOffset = offset;
+      lastX = e.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+      cancelAnimationFrame(rafId);
+      try { track.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      // 纵向位移大于横向 → 交给页面滚动，终止本次拖动
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+        isDragging = false;
+        return;
+      }
+
+      if (Math.abs(dx) > 4) moved = true;
+      e.preventDefault();
+
+      const spacing = getVar('--spacing') || 192;
+      offset = startOffset - dx / spacing;
+
+      const now = performance.now();
+      const dt = now - lastTime;
+      if (dt > 4) {
+        velocity = ((e.clientX - lastX) / dt) * 16;
+        velocity = Math.max(-80, Math.min(80, velocity));
+      }
+      lastX = e.clientX;
+      lastTime = now;
+
+      update();
+    }
+
+    function onPointerUp(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      startInertia();
+    }
+
+    // 拖动事件
+    track.addEventListener('pointerdown', onPointerDown);
+    track.addEventListener('pointermove', onPointerMove);
+    track.addEventListener('pointerup', onPointerUp);
+    track.addEventListener('pointercancel', onPointerUp);
+
+    // 滚轮：鼠标悬停在海报上时，滚动切换
+    carousel.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      // 向下滚动（deltaY>0）→ offset 增加 → 海报依次向左经过
+      velocity += e.deltaY * 0.09;
+      velocity = Math.max(-80, Math.min(80, velocity));
+      if (!rafId) startInertia();
+    }, { passive: false });
+
+    // 窗口尺寸变化时刷新
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(update, 80);
+    });
+
+    // 初始化
+    update();
+  })();
+</script>
+
+<script>
+  // ============ 首屏椭圆轨道：自动顺时针旋转 ============
+  (function () {
+    const hero = document.getElementById('orbitHero');
+    if (!hero) return;
+
+    const items = Array.from(hero.querySelectorAll('.orbit-item'));
+    const N = items.length;
+
+    // ===== 可调参数（对照录屏调整） =====
+    const PARAMS = {
+      speed: 0.12,      // 旋转速度：弧度/秒（约 52 秒转一圈，可调大调小）
+      direction: 1,     // 1 = 顺时针，-1 = 逆时针
+      rx: 0.40,         // 椭圆横向半径（占容器宽度比例，横向较宽）
+      ry: 0.30          // 椭圆纵向半径（占容器高度比例，纵向较窄）
+    };
+
+    // 每张图的初始相位：均匀分布在椭圆上，保持排列顺序
+    const phases = items.map((_, i) => (i / N) * Math.PI * 2);
+    let offset = 0;   // 当前轨道角度（持续累加，越界无影响）
+    let lastTime = performance.now();
+
+    function layout() {
+      const w = hero.clientWidth;
+      const h = hero.clientHeight;
+      const cx = w / 2;
+      const cy = h / 2;
+      const RX = w * PARAMS.rx;
+      const RY = h * PARAMS.ry;
+
+      items.forEach((el, i) => {
+        const a = phases[i] + offset;
+        const x = cx + RX * Math.cos(a);
+        const y = cy + RY * Math.sin(a);
+        const tilt = parseFloat(el.dataset.tilt) || 0; // 各自固定的初始倾斜，不随轨道旋转
+        el.style.transform =
+          `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${tilt}deg)`;
+        // 椭圆下方（靠前）的图层级更高，形成环绕感
+        el.style.zIndex = String(100 + Math.round((Math.sin(a) + 1) * 10));
+      });
+    }
+
+    function tick(now) {
+      // 按真实时间推进，帧率不同转速一致；y 轴向下，角度增大即视觉顺时针
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      offset += PARAMS.speed * dt * PARAMS.direction;
+      layout();
+      requestAnimationFrame(tick);
+    }
+
+    // 页面不可见时暂停，可见时恢复（rAF 在隐藏页会自动节流，这里用 visibilitychange 兜底校正时间）
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        lastTime = performance.now();
+      }
+    });
+
+    requestAnimationFrame(tick);
+
+    window.addEventListener('resize', layout);
+  })();
+</script>

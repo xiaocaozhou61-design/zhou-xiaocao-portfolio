@@ -1,0 +1,221 @@
+---
+import '../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteInfo } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  // 是否显示头部和底部
+  showChrome?: boolean;
+}
+
+const {
+  title = siteInfo.title,
+  description = '周小草作品集 - 青年活动操盘手，2 年 70+ 期活动 / 1500+ 人次',
+  showChrome = true
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 字体（用系统字体兜底，后续可换 Google Fonts） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400..900&family=Noto+Serif+SC:wght@400..900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 无刷新换页路由：配合全屏笔触转场，避免整页加载的白屏 -->
+    <ViewTransitions />
+  </head>
+  <body>
+    {showChrome && <Header />}
+    <main>
+      <slot />
+    </main>
+    {showChrome && <Footer />}
+
+    <script>
+      // ============ 全屏涂鸦笔触页面转场 ============
+      // 依赖上方 <ClientRouter /> 的无刷新换页。三个阶段：
+      //   ① 覆盖 650ms：一条粗大圆头丝带笔触沿回环曲线"画出来"，逐渐盖住旧页面；
+      //   ② 衔接 150ms：蓝色满屏后，Astro 在遮罩后面完成换页并回到顶部；
+      //   ③ 揭开 800ms：笔触从起点继续前移"收走"，空隙逐渐扩大露出新页面。
+      // 遮罩层覆盖整个视口、位于内容与导航之上；动画期间拦截点击防止重复触发。
+      (function () {
+        // 系统开启"减少动态效果"时不注册任何转场，走即时切换
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const BLUE = '#1B44E0';
+        const COVER_MS = 650;
+        const HOLD_MS = 150;
+        const REVEAL_MS = 800;
+        const LEN = 1000; // pathLength 归一化长度
+
+        let busy = false;
+        let overlay = null;
+
+        const ensureOverlay = () => {
+          if (overlay && overlay.isConnected) return overlay;
+          overlay = document.createElement('div');
+          overlay.id = 'xc-brush';
+          overlay.setAttribute('aria-hidden', 'true');
+          document.documentElement.appendChild(overlay);
+          return overlay;
+        };
+
+        // —— 生成"蛇形回环"笔触中轴线：坐标直接用当前视口像素，任何屏幕都完整覆盖 ——
+        // 三条横向笔画 + 左右两个 1.5 圈回环；笔宽 0.6h，半宽 0.3h 大于笔画间距 0.28~0.3h，
+        // 满屏时相邻笔带互相重叠，无任何缝隙。
+        const buildPath = (w, h) => {
+          const j = () => (Math.random() - 0.5) * 0.04 * h; // 手绘抖动（只加在控制点上）
+          const r = 0.15 * h;
+          const K = 0.5523; // 圆弧的贝塞尔近似系数
+          const y1 = 0.23 * h;
+          const y2 = 0.52 * h;
+          const cxR = 0.86 * w;
+          const cxL = 0.14 * w;
+
+          // 从圆环顶部切线进入，绕 1.5 圈后从底部切线离开；
+          // dir=1 顺时针（向右进入、向左离开），dir=-1 逆时针（向左进入、向右离开）
+          const loop = (cx, cy, dir) => {
+            const T = [cx, cy - r];
+            const R = [cx + r, cy];
+            const B = [cx, cy + r];
+            const L = [cx - r, cy];
+            const seq =
+              dir > 0
+                ? [[R, [0, 1]], [B, [-1, 0]], [L, [0, -1]], [T, [1, 0]], [R, [0, 1]], [B, [-1, 0]]]
+                : [[L, [0, 1]], [B, [1, 0]], [R, [0, -1]], [T, [-1, 0]], [L, [0, 1]], [B, [1, 0]]];
+            let hd = dir > 0 ? [1, 0] : [-1, 0];
+            let cur = T;
+            let d = '';
+            for (const [pt, out] of seq) {
+              const c1 = [cur[0] + hd[0] * K * r + j(), cur[1] + hd[1] * K * r + j()];
+              const c2 = [pt[0] - out[0] * K * r + j(), pt[1] - out[1] * K * r + j()];
+              d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`;
+              cur = pt;
+              hd = out;
+            }
+            return d;
+          };
+
+          // 第一笔：从左上角外侧入画，扫到右侧回环顶部
+          let d = `M ${(-0.4 * w).toFixed(1)} ${(-0.18 * h).toFixed(1)}`;
+          d += ` C ${(0.08 * w + j()).toFixed(1)} ${(0.02 * h + j()).toFixed(1)} ${(0.5 * w + j()).toFixed(1)} ${(0.3 * h + j()).toFixed(1)} ${cxR.toFixed(1)} ${y1.toFixed(1)}`;
+          d += loop(cxR, y1 + r, 1); // 右侧回环，底部向左离开
+          // 第二笔：向左横扫，进入左侧回环顶部
+          d += ` C ${(0.62 * w + j()).toFixed(1)} ${(0.57 * h + j()).toFixed(1)} ${(0.28 * w + j()).toFixed(1)} ${(0.47 * h + j()).toFixed(1)} ${cxL.toFixed(1)} ${y2.toFixed(1)}`;
+          d += loop(cxL, y2 + r, -1); // 左侧回环，底部向右离开
+          // 第三笔：向右下扫出画面
+          d += ` C ${(0.4 * w + j()).toFixed(1)} ${(0.88 * h + j()).toFixed(1)} ${(0.85 * w + j()).toFixed(1)} ${(0.9 * h + j()).toFixed(1)} ${(1.4 * w).toFixed(1)} ${(0.96 * h).toFixed(1)}`;
+          return d;
+        };
+
+        // 阶段①：铺开覆盖层，笔触从无到有画满，返回完成 Promise
+        const startCover = () => {
+          try {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const ov = ensureOverlay();
+            ov.innerHTML =
+              `<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" fill="none" aria-hidden="true">` +
+              `<path d="${buildPath(w, h)}" pathLength="${LEN}" stroke="${BLUE}" stroke-width="${(0.6 * h).toFixed(1)}" ` +
+              `stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:${LEN};stroke-dashoffset:${LEN}"/>` +
+              `</svg>`;
+            const path = ov.querySelector('path');
+            return path
+              .animate(
+                [{ strokeDashoffset: LEN }, { strokeDashoffset: 0 }],
+                { duration: COVER_MS, easing: 'cubic-bezier(0.6, 0.05, 0.3, 1)', fill: 'forwards' }
+              )
+              .finished.catch(() => {});
+          } catch (err) {
+            // 创建遮罩失败：立即清理并放行导航，绝不卡住页面
+            cleanup();
+            return Promise.resolve();
+          }
+        };
+
+        const cleanup = () => {
+          if (overlay) overlay.remove();
+          busy = false;
+        };
+
+        // 阶段③：短暂停顿后笔触继续前移收走，露出新页面，结束时移除遮罩。
+        // 三重兜底保证遮罩绝不残留：try/finally 强制清理、安全超时强制清理、
+        // dataset 标记防止并行重入。
+        const startReveal = async () => {
+          const ov = overlay;
+          if (!ov || ov.dataset.revealing) return;
+          ov.dataset.revealing = '1';
+          const safety = setTimeout(() => {
+            if (overlay === ov) cleanup();
+          }, HOLD_MS + REVEAL_MS + 600);
+          try {
+            const path = ov.querySelector('path');
+            if (!path) return;
+            await new Promise((r) => setTimeout(r, HOLD_MS));
+            if (overlay !== ov) return; // 已被新一轮转场接管
+            await path
+              .animate(
+                [{ strokeDashoffset: 0 }, { strokeDashoffset: -LEN }],
+                { duration: REVEAL_MS, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'forwards' }
+              )
+              .finished.catch(() => {});
+          } finally {
+            clearTimeout(safety);
+            if (overlay === ov) cleanup();
+          }
+        };
+
+        // 拦截转场期间的点击，防止重复触发多个转场（键盘 Enter 激活链接同样被拦）
+        document.addEventListener(
+          'click',
+          (e) => {
+            if (!busy) return;
+            const a = e.target && e.target.closest ? e.target.closest('a') : null;
+            if (a) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          },
+          true
+        );
+
+        // 点击站内链接：立即开始覆盖动画；等"取到新页面"与"蓝色满屏"都完成才换页
+        document.addEventListener('astro:before-preparation', (e) => {
+          if (busy) return;
+          busy = true;
+          const originalLoader = e.loader;
+          const cover = startCover();
+          e.loader = async () => {
+            try {
+              await Promise.all([originalLoader(), cover]);
+            } catch (err) {
+              cleanup();
+              throw err;
+            }
+          };
+        });
+
+        // 新页面已换入（此刻蓝色仍满屏）：确保遮罩层还在文档中、强制回到顶部，再开始揭开
+        document.addEventListener('astro:after-swap', () => {
+          ensureOverlay();
+          window.scrollTo(0, 0);
+          startReveal();
+        });
+      })();
+    </script>
+  </body>
+</html>

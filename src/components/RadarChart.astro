@@ -1,0 +1,151 @@
+---
+import { capabilities } from '../data/site';
+
+// 六边形顶点角度（从顶部开始顺时针）
+const center = 200;
+const maxRadius = 160;
+const levels = 5; // 1-5 评分刻度
+
+// 计算每个能力点的位置
+const points = capabilities.map((cap, i) => {
+  const angle = (Math.PI * 2 * i) / capabilities.length - Math.PI / 2;
+  const r = (cap.level / levels) * maxRadius;
+  return {
+    ...cap,
+    x: center + r * Math.cos(angle),
+    y: center + r * Math.sin(angle),
+    labelX: center + (maxRadius + 30) * Math.cos(angle),
+    labelY: center + (maxRadius + 30) * Math.sin(angle),
+    angle
+  };
+});
+
+// 雷达多边形顶点
+const polygonPoints = points.map((p) => `${p.x},${p.y}`).join(' ');
+
+// 网格层（5 层同心六边形）
+const gridRings = Array.from({ length: levels }, (_, i) => {
+  const r = ((i + 1) / levels) * maxRadius;
+  const ringPoints = capabilities.map((_, j) => {
+    const angle = (Math.PI * 2 * j) / capabilities.length - Math.PI / 2;
+    return `${center + r * Math.cos(angle)},${center + r * Math.sin(angle)}`;
+  }).join(' ');
+  return ringPoints;
+});
+
+// 轴线（从中心到每个顶点）
+const axisLines = capabilities.map((_, i) => {
+  const angle = (Math.PI * 2 * i) / capabilities.length - Math.PI / 2;
+  const x = center + maxRadius * Math.cos(angle);
+  const y = center + maxRadius * Math.sin(angle);
+  return { x, y };
+});
+---
+
+<div class="radar-chart">
+  <svg viewBox="0 0 400 400" role="img" aria-label="能力雷达图">
+    <!-- 网格层 -->
+    {gridRings.map((pts, i) => (
+      <polygon
+        points={pts}
+        fill="none"
+        stroke="var(--color-border)"
+        stroke-width="1"
+        stroke-dasharray={i === gridRings.length - 1 ? 'none' : '3 3'}
+      />
+    ))}
+
+    <!-- 轴线 -->
+    {axisLines.map((line) => (
+      <line
+        x1={center}
+        y1={center}
+        x2={line.x}
+        y2={line.y}
+        stroke="var(--color-border)"
+        stroke-width="1"
+      />
+    ))}
+
+    <!-- 数据多边形（填充） -->
+    <polygon
+      points={polygonPoints}
+      fill="var(--color-lime)"
+      fill-opacity="0.4"
+      stroke="var(--color-coral)"
+      stroke-width="2"
+    />
+
+    <!-- 数据点 -->
+    {points.map((p) => (
+      <g>
+        <circle
+          cx={p.x}
+          cy={p.y}
+          r="6"
+          fill="var(--color-coral)"
+          stroke="var(--color-text)"
+          stroke-width="2"
+        />
+        <title>{p.name}: {p.level}/5</title>
+      </g>
+    ))}
+
+    <!-- 标签 -->
+    {points.map((p, i) => {
+      const labelAnchor = Math.abs(Math.cos(p.angle)) < 0.1 ? 'middle' : Math.cos(p.angle) > 0 ? 'start' : 'end';
+      return (
+        <a href={`/capabilities#${p.slug}`}>
+          <text
+            x={p.labelX}
+            y={p.labelY}
+            text-anchor={labelAnchor}
+            dominant-baseline="middle"
+            font-family="var(--font-display)"
+            font-size="12"
+            font-weight="600"
+            fill="var(--color-text)"
+          >
+            {p.name}
+          </text>
+          <text
+            x={p.labelX}
+            y={p.labelY + 14}
+            text-anchor={labelAnchor}
+            dominant-baseline="middle"
+            font-family="var(--font-display)"
+            font-size="10"
+            fill="var(--color-text-secondary)"
+          >
+            {p.level}/5
+          </text>
+        </a>
+      );
+    })}
+  </svg>
+</div>
+
+<style>
+  .radar-chart {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .radar-chart svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .radar-chart a {
+    cursor: pointer;
+  }
+
+  .radar-chart text {
+    transition: fill 0.2s ease;
+  }
+
+  .radar-chart a:hover text:first-child {
+    fill: var(--color-coral);
+  }
+</style>

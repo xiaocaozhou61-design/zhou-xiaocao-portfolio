@@ -1,0 +1,701 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 人生故事会项目专属页：布局与创造力夏令营一致（左侧文档原文，右侧面板内嵌放映窗），
+// 右侧面板为暖橙色（参考活动合影横幅色调）。照片像电影一样连续滚动播放。
+const project = getProject('life-story-salon');
+if (!project) throw new Error('Project not found: life-story-salon');
+
+const photos = [
+  '/projects/story-salon/1.jpg',
+  '/projects/story-salon/2.jpg',
+  '/projects/story-salon/3.jfif',
+  '/projects/story-salon/4.jpg',
+  '/projects/story-salon/5.jpg',
+  '/projects/story-salon/6.jfif',
+  '/projects/story-salon/7.jpg',
+  '/projects/story-salon/8.png',
+  '/projects/story-salon/9.png'
+];
+
+// 左侧信息栏（文档原文）
+const infoItems = [
+  { label: '项目类型', value: '政校合作 青年分享沙龙' },
+  { label: '项目角色', value: '项目经理' },
+  { label: '活动期数', value: '15 期' },
+  { label: '分享嘉宾', value: '20 位' },
+  { label: '报名人数', value: '524 人' },
+  { label: '实际参与', value: '511 人' },
+  { label: '用户评分', value: '8.9 分' },
+  { label: '协作对象', value: '团市委 · 学校 · 嘉宾' }
+];
+
+// 关键行动与迭代（文档原文）
+const actions = [
+  {
+    title: '围绕青年真实困惑策划主题',
+    body: '活动覆盖职业与行业经历、创业经历、个人成长与规划等主题。优先选择普适性强、受众理解成本低、能引发讨论的话题；创业、自媒体等方向因关注度较高被作为重点参考。'
+  },
+  {
+    title: '建立嘉宾筛选标准',
+    body: '优先邀请 20 至 30 岁、能按时间线和成长线讲述真实经历的嘉宾。要求分享成功也分享失败，用具体事件回应听众困惑；避免仅靠 PPT 的单向表达。'
+  },
+  {
+    title: '将分享会从单向输出迭代为参与式体验',
+    body: '流程从"嘉宾分享+提问"逐步升级为破冰游戏、匿名便利贴提问、小组共创和收尾仪式。第四版增加状态了解、互动共创与纸飞机收尾，使参与者由听众转为活动共同参与者。'
+  },
+  {
+    title: '沉淀标准化交付机制',
+    body: '形成现场执行脚本、嘉宾故事框架、主题与嘉宾选择建议，以及可复用的破冰、提问与收尾环节。'
+  }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="salon-page">
+    <!-- 右侧固定暖橙面板：内嵌放映窗 -->
+    <div class="orange-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`人生故事会现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：文档原文内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 项目经理</p>
+          <div class="hero-block">
+            <h1 class="big-title">人生故事会</h1>
+            <p class="serif-sub">政校合作青年分享沙龙 · 15 期 / 20 位嘉宾</p>
+          </div>
+          <p class="hero-desc">
+            在团市委合作项目的多方协同约束下，持续迭代青年分享会的主题、嘉宾画像与现场互动，使内容活动形成可复制的体验流程。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            人生故事会是机构与团市委合作承办的青年活动项目。项目通过邀请不同职业、创业与个人成长经历的嘉宾，与大学生开展真实、轻松的交流。作为项目经理，我统筹主题、嘉宾画像和现场活动流程，并在团市委、学校与嘉宾三方协作中推动活动落地。
+          </p>
+        </section>
+
+        <!-- 职责与决策权 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责与决策权</div>
+          <ul class="dot-list">
+            {[
+              '确定每期主题方向，并根据青年关注议题调整内容重点。',
+              '定义嘉宾画像与邀约标准，平衡故事性、共鸣感、专业性和可理解性。',
+              '拍板活动整体流程、破冰机制、互动方式与收尾设计。',
+              '协调团市委、学校与嘉宾的时间、场地、招募和执行事项。',
+              '收集参与者反馈，持续优化内容与现场体验。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 核心挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">核心挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '多方协作', rest: '需同时满足团市委合作要求、学校场地与学生组织节奏、嘉宾准备条件及机构活动目标。' },
+              { lead: '内容有效性', rest: '嘉宾分享不能过度专业或单向输出，需要真正回应大学生的职业与成长困惑。' },
+              { lead: '体验稳定性', rest: '同类活动需持续举办，既保持形式成熟，又避免参与感下降。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键动作与迭代 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键动作与迭代</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目成果</div>
+          <ul class="result-box">
+            {[
+              '全年举办 15 期，累计报名 524 人、实际参与 511 人。',
+              '整体满意度 8.9 分。',
+              '累计邀请 20 位嘉宾，覆盖 HR、物流、设计、法律、非遗、科技创业、自媒体、机器人创业等多类经历。',
+              '形成从主题判断、嘉宾邀约到现场执行的活动模板，提升同类活动的可复制性。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '合作项目先对齐约束', rest: '政府、学校、嘉宾和承办方对活动的期待不同，应在前期明确目标、边界、时间节点和信息同步机制。' },
+              { lead: '内容活动的核心是共鸣', rest: '嘉宾专业性不是唯一标准；真实经历、可理解表达和与受众痛点的连接，决定参与体验。' },
+              { lead: '稳定结构中持续微创新', rest: '活动主体保持稳定，但可通过破冰、提问、小组共创与收尾设计不断提高参与感。' },
+              { lead: '把个人经验转成团队资产', rest: '嘉宾框架、现场脚本和互动模块能降低后续复制成本，也让质量更可控。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 最底部：下一个项目 -->
+    <nav class="footer-nav-band">
+      <a href="/projects/yinchuan-youth-tour" class="next-link">
+        <span class="nav-label">下一个项目 →</span>
+        <span class="nav-title">银川青春行</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .salon-page {
+    position: relative;
+    --panel-orange: #f3b878; /* 暖橙面板（参考活动合影横幅色调） */
+  }
+
+  /* 固定暖橙面板：右侧半屏，滚动全程保持不变 */
+  .orange-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-orange);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：无边框，照片直接在暖橙面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 44s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+  }
+
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 橙色圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--panel-orange);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.85rem, 0.95vw, 0.95rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-coral);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* 关键行动：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 项目成果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定暖橙面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 左列文字滚动显现：从上方依次下移入场 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .salon-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .orange-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .big-title {
+      font-size: clamp(1.85rem, 9vw, 2.4rem);
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+  }
+
+  /* 桌面分栏：导语严格收在两行内 */
+  @media (min-width: 961px) {
+    .hero-desc {
+      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+
+  /* 窄分栏（刚过手机断点）：收紧列留白，保证两行放得下全文 */
+  @media (min-width: 961px) and (max-width: 1120px) {
+    .col-text {
+      padding: 0 26px;
+    }
+
+    .hero-desc {
+      max-width: none;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ClientRouter 无刷新换页：astro:page-load 在首次加载和每次换页后都会触发；
+  // 在其他页面运行时查询不到本页元素，自动跳过
+  const initSalonPage = () => {
+    const els = document.querySelectorAll('.salon-page .reveal');
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:page-load', initSalonPage);
+</script>

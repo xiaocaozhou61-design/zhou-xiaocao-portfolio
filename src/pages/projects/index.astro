@@ -1,0 +1,1312 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { projects } from '../../data/projects';
+import { roleMap } from '../../data/site';
+
+// 展示顺序与首页一致
+const order = [
+  'douyin-ai-hackathon',
+  'creative-summer-camp',
+  'zanjin-zhuliren',
+  'career-experience-day',
+  'life-story-salon',
+  'yinchuan-youth-tour',
+  'shanghai-study-tour',
+  'zhixia-career-program'
+];
+
+// 卡片内短标题
+const shortNames: Record<string, string> = {
+  'douyin-ai-hackathon': 'AI 黑客松',
+  'creative-summer-camp': '创造力夏令营',
+  'zanjin-zhuliren': '攒劲青年主理人',
+  'career-experience-day': '一日职业体验',
+  'life-story-salon': '人生故事会',
+  'yinchuan-youth-tour': '银川青春行',
+  'shanghai-study-tour': '上海研学',
+  'zhixia-career-program': '志夏职通计划'
+};
+
+const items = order
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter(Boolean)
+  .map((p) => ({ ...p, short: shortNames[p.slug] ?? p.name }));
+
+// 首屏底部滚动展示的项目字体标（蓝色透明底，顺序即数组顺序）
+const wordmarks = [
+  '/projects/wordmarks/01-career.png',
+  '/projects/wordmarks/02-stories.png',
+  '/projects/wordmarks/03-yinchuan.png',
+  '/projects/wordmarks/04-wuyou.png',
+  '/projects/wordmarks/05-huilaizao.png',
+  '/projects/wordmarks/06-shanghai.png',
+  '/projects/wordmarks/07-zanjin.png',
+  '/projects/wordmarks/08-ai.png',
+  '/projects/wordmarks/09-zhenfasheng.png',
+  '/projects/wordmarks/10-zhixia.png'
+];
+
+// 部分项目卡片右下角放形象头像（不全放），pose 决定悬停动作（自首页迁入）
+const mascots: Record<string, { src: string; pose: 'wow' | 'love' | 'think' | 'happy'; alt: string }> = {
+  'douyin-ai-hackathon': { src: '/mascots/wow.svg', pose: 'wow', alt: '惊喜表情的小草头像' },
+  'creative-summer-camp': { src: '/mascots/love.svg', pose: 'love', alt: '满眼爱心的小草头像' },
+  'career-experience-day': { src: '/mascots/think.svg', pose: 'think', alt: '托腮思考的小草头像' },
+  'life-story-salon': { src: '/mascots/happy.svg', pose: 'happy', alt: '开心眨眼的小草头像' }
+};
+
+---
+
+<Layout title="所有项目 · 周小草作品集">
+  <!-- ============ 第一屏：极简大标题封面（参考 Extrafazant） ============ -->
+  <section class="werk-hero">
+    <p class="hero-kicker">
+      两年，70+ 场真实活动<br />
+      挑出 8 个最有代表性的
+    </p>
+    <h1 class="hero-title">
+      <span class="t-bold">八个项目</span>
+      <span class="t-serif">从执行到操盘</span>
+    </h1>
+
+    <!-- 鼠标跟随项目照片：两层图片交叉淡入淡出，pointer-events:none 不挡点击 -->
+    <div class="hero-photo-layer" id="heroPhotoLayer" aria-hidden="true">
+      <img class="hero-photo hero-photo-a" src="/projects/hero-photos/1.jpg" alt="" />
+      <img class="hero-photo hero-photo-b" src="/projects/hero-photos/2.jpg" alt="" />
+    </div>
+
+    <!-- 底部蓝色项目字体标：两组循环向左平移 -->
+    <div class="wm-strip" aria-hidden="true">
+      <div class="wm-track">
+        <div class="wm-set">
+          {wordmarks.map((src) => (
+            <img src={src} alt="" loading="lazy" />
+          ))}
+        </div>
+        <div class="wm-set">
+          {wordmarks.map((src) => (
+            <img src={src} alt="" loading="lazy" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第二屏：黑底堆叠彩边卡片，滚动切换项目 ============ -->
+  <section class="werk" id="werk">
+    <div class="werk-scroll">
+      <div class="werk-stage">
+        <header class="werk-head">
+          <h2 class="werk-title">
+            <span class="h-bold">近期</span><span class="h-serif">项目作品</span>
+          </h2>
+        </header>
+
+        <div class="stack-wrap">
+          <!-- 三层错位彩边背板，颜色随项目轮换 -->
+          <div class="backs" aria-hidden="true">
+            <span class="back back-3"></span>
+            <span class="back back-2"></span>
+            <span class="back back-1"></span>
+          </div>
+
+          <div class="cards">
+            {items.map((p, i) => (
+              <a
+                class="card"
+                data-index={i}
+                href={`/projects/${p.slug}`}
+                aria-label={`查看项目：${p.name}`}
+              >
+                <img src={p.cover} alt={p.name} loading={i < 2 ? 'eager' : 'lazy'} />
+                <span class="card-no">{String(i + 1).padStart(2, '0')}</span>
+                <span class="card-meta">{p.year} · {roleMap[p.role].label}</span>
+                <span class="card-name">{p.short}</span>
+              </a>
+            ))}
+          </div>
+
+          <!-- 右侧编号指示 -->
+          <div class="dots" aria-hidden="true">
+            {items.map((p, i) => (
+              <span class="dot" data-index={i}>{String(i + 1).padStart(2, '0')}</span>
+            ))}
+          </div>
+        </div>
+
+        <a class="werk-cta" href={`/projects/${items[0].slug}`}>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+          <span class="cta-text">查看项目</span>
+        </a>
+
+        <!-- 右下圆形足迹徽章：两只小脚丫交替踏步，外环文字旋转 -->
+        <div class="roll-badge" aria-hidden="true">
+          <span class="badge-disc"></span>
+          <svg class="badge-ring" viewBox="0 0 120 120">
+            <defs>
+              <path id="werk-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+            </defs>
+            <text>
+              <textPath href="#werk-circle">FOLLOW THE STEPS · 跟着足迹往下走 ·</textPath>
+            </text>
+          </svg>
+          <span class="badge-feet">
+            <svg class="foot foot-l" viewBox="0 0 40 62">
+              <g>
+                <ellipse cx="20" cy="42" rx="10.5" ry="15.5" />
+                <circle cx="9.5" cy="16" r="2.6" />
+                <circle cx="14.3" cy="12.3" r="3.1" />
+                <circle cx="20" cy="10.6" r="3.7" />
+                <circle cx="25.7" cy="12.3" r="3.1" />
+                <circle cx="30.5" cy="16" r="2.6" />
+              </g>
+            </svg>
+            <svg class="foot foot-r" viewBox="0 0 40 62">
+              <g>
+                <ellipse cx="20" cy="42" rx="10.5" ry="15.5" />
+                <circle cx="9.5" cy="16" r="2.6" />
+                <circle cx="14.3" cy="12.3" r="3.1" />
+                <circle cx="20" cy="10.6" r="3.7" />
+                <circle cx="25.7" cy="12.3" r="3.1" />
+                <circle cx="30.5" cy="16" r="2.6" />
+              </g>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第三屏：项目总览网格（自首页迁入） ============ -->
+  <section class="section projects-list" id="projects">
+    <div class="container">
+      <div class="section-header editorial">
+        <div class="eyebrow-serif">SELECTED WORK · 2025—2026</div>
+        <h2 class="title-serif">8 个项目，从执行到操盘</h2>
+        <p class="section-desc">点击任意项目，查看完整的背景、动作、成果与反思</p>
+      </div>
+
+      <div class="pgrid">
+        {items.map((p) => (
+          <a href={`/projects/${p.slug}`} class="pcard">
+            <div class="pcard-visual">
+              <div class="pcard-media">
+                <img src={p.cover} alt={p.name} loading="lazy" />
+                <span class="pcard-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              {mascots[p.slug] && (
+                <span class:list={['mascot', `pose-${mascots[p.slug].pose}`]} title={mascots[p.slug].alt}>
+                  <img src={mascots[p.slug].src} alt={mascots[p.slug].alt} loading="lazy" />
+                </span>
+              )}
+            </div>
+            <div class="pcard-cap">
+              <div class="pcard-tags">
+                <span class:list={['cap-role', `role-${p.role}`]}>{roleMap[p.role].label}</span>
+                <span class="cap-year">{p.year}</span>
+              </div>
+              <h3 class="pcard-name">{p.name}</h3>
+              <p class="pcard-intro">{p.tagline}</p>
+              <div class="pcard-metrics">
+                {p.metrics.map((m) => (
+                  <span class="cm"><b>{m.value}</b>{m.label}</span>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ================= 第一屏：极简封面 ================= */
+  .werk-hero {
+    position: relative;
+    min-height: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 2.8vh, 32px);
+    padding: 100px 24px 150px;
+    background: var(--color-bg);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-kicker {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.9vw, 1.55rem);
+    line-height: 1.55;
+    color: var(--color-text);
+    position: relative;
+    z-index: 2; /* 文字在跟随照片上方 */
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2; /* 文字在跟随照片上方 */
+  }
+
+  .hero-title .t-bold {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.7rem, 9vw, 8.2rem);
+    color: var(--color-text);
+  }
+
+  .hero-title .t-serif {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 8.6vw, 7.8rem);
+    color: var(--color-text);
+  }
+
+  /* ---------- 鼠标跟随项目照片：两层图片交叉淡入淡出 ---------- */
+  .hero-photo-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+    z-index: 1; /* 在标题文字下方经过 */
+    /* 初始移出屏幕外，避免加载时闪烁 */
+    transform: translate(-9999px, -9999px);
+    /* 跟随延迟：transform 过渡 0.15s，产生被鼠标牵引的拖尾感 */
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    /* 默认略小，激活时放大到 1；旋转角度由 --rot 控制（每次切换随机 ±8°） */
+    transform: scale(0.92) rotate(var(--rot, 0deg));
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    will-change: opacity, transform;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .hero-photo.is-active {
+    opacity: 1;
+    transform: scale(1) rotate(var(--rot, 0deg));
+  }
+
+  /* ---------- 底部蓝色字体标跑马灯：两组无缝向左平移 ---------- */
+  .wm-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 0 30px;
+    overflow: hidden;
+    /* 两端渐隐 */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .wm-track {
+    display: flex;
+    width: max-content;
+    animation: wm-scroll 38s linear infinite;
+  }
+
+  .wm-strip:hover .wm-track {
+    animation-play-state: paused;
+  }
+
+  .wm-set {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    /* 与组内间距一致，保证两组首尾相接无缝 */
+    padding-right: 72px;
+    gap: 72px;
+  }
+
+  .wm-set img {
+    height: clamp(40px, 6.5vh, 62px);
+    width: auto;
+    display: block;
+  }
+
+  @keyframes wm-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ================= 第二屏：黑底滚动换卡 ================= */
+  .werk {
+    background: #111111;
+  }
+
+  /* 滚动行程：每切换一个项目约占一屏 */
+  .werk-scroll {
+    position: relative;
+    height: calc((var(--n, 7) + 1) * 100dvh);
+  }
+
+  .werk-stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px 24px 52px;
+  }
+
+  .werk-head {
+    text-align: center;
+    z-index: 5;
+  }
+
+  .werk-kicker {
+    display: none;
+  }
+
+  .werk-title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.35em;
+    white-space: nowrap;
+    line-height: 1.05;
+  }
+
+  .werk-title .h-bold {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.2rem, min(6.8vw, 7.2vh), 5.2rem);
+    color: #fff;
+  }
+
+  .werk-title .h-serif {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(2.2rem, min(6.8vw, 7.2vh), 5.2rem);
+    color: #fff;
+  }
+
+  /* ---------- 卡片堆叠区 ---------- */
+  .stack-wrap {
+    position: relative;
+    flex: 1;
+    width: min(72vw, 660px);
+    display: grid;
+    place-items: center;
+    margin: clamp(10px, 2.4vh, 26px) 0;
+    min-height: 0;
+  }
+
+  .backs {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .back {
+    position: absolute;
+    border-radius: 6px;
+    border: 10px solid;
+    transition: border-color 0.5s ease, transform 0.6s cubic-bezier(0.22, 0.68, 0.31, 1);
+  }
+
+  .back-1 {
+    inset: 0 -10px;
+    border-color: var(--b1, #1b44e0);
+    transform: translate(14px, -12px) rotate(0.8deg);
+  }
+
+  .back-2 {
+    inset: -8px 4px;
+    border-color: var(--b2, #e4352b);
+    transform: translate(-16px, -20px) rotate(-1deg);
+  }
+
+  .back-3 {
+    inset: -16px 18px;
+    border-color: var(--b3, #ff6b6b);
+    transform: translate(0, -28px) rotate(0.4deg);
+  }
+
+  .cards {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* 默认（未启用滚动联动 / 降级）：卡片静态纵向排列 */
+  .card {
+    position: relative;
+    display: block;
+    border: 10px solid var(--color-sticker-yellow);
+    border-radius: 6px;
+    background: #000;
+    overflow: hidden;
+    margin-bottom: 34px;
+    text-decoration: none;
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92);
+  }
+
+  .card-no {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.08em;
+  }
+
+  .card-meta {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .card-name {
+    position: absolute;
+    left: 22px;
+    bottom: 14px;
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4.2vw, 3.4rem);
+    color: #fff;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 启用滚动联动后：固定黄色相框（文件夹窗口），照片只在框内上下抽换 */
+  .werk.is-live .cards {
+    height: 100%;
+    overflow: hidden;
+    border: 10px solid var(--color-sticker-yellow);
+    border-radius: 6px;
+    background: #000;
+  }
+
+  .werk.is-live .card {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    pointer-events: none;
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform 0.72s cubic-bezier(0.33, 0.72, 0.28, 0.99);
+    will-change: transform;
+  }
+
+  .werk.is-live .card[data-state='active'] {
+    transform: translateY(0);
+    z-index: 3;
+    pointer-events: auto;
+  }
+
+  .werk.is-live .card[data-state='prev'] {
+    transform: translateY(-100%);
+    z-index: 1;
+  }
+
+  .werk.is-live .card[data-state='next'] {
+    transform: translateY(100%);
+    z-index: 2;
+  }
+
+  /* 右侧编号 */
+  .dots {
+    position: absolute;
+    right: -44px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .werk.is-live .dots {
+    display: flex;
+  }
+
+  .dot {
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .dot.is-on {
+    color: #fff;
+    transform: scale(1.35);
+  }
+
+  /* 粉色 CTA */
+  .werk-cta {
+    position: relative;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    background: #ff8fc4;
+    color: #141414;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .werk-cta:hover {
+    transform: translateY(-2px);
+    background: #ffa6d2;
+  }
+
+  .cta-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #ffb3d8;
+    font-size: 1.15rem;
+  }
+
+  .cta-text {
+    padding: 0 20px;
+  }
+
+  /* 右下足迹徽章：淡蓝圆底 + 旋转文字 + 两只交替踏步的小脚丫 */
+  .roll-badge {
+    position: absolute;
+    right: clamp(18px, 3.5vw, 46px);
+    bottom: clamp(18px, 4vh, 44px);
+    width: 100px;
+    height: 100px;
+    z-index: 6;
+  }
+
+  .badge-disc {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #b6c4f5;
+    border: 1.5px solid rgba(20, 20, 20, 0.55);
+  }
+
+  .badge-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: roll-spin 16s linear infinite;
+  }
+
+  .badge-ring text {
+    font-family: var(--font-display);
+    font-size: 9.6px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    fill: #141414;
+  }
+
+  .badge-feet {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  /* 脚趾朝下（SVG 原方向为朝上，旋转 180°），左右脚外撇 */
+  .foot {
+    width: 14px;
+    height: 23px;
+    fill: #141414;
+    transform-origin: 50% 55%;
+    animation: foot-step 1s ease-in-out infinite;
+  }
+
+  .foot-l {
+    --a-down: 166deg;
+    --a-up: 194deg;
+  }
+
+  .foot-r {
+    --a-down: 194deg;
+    --a-up: 166deg;
+    animation-delay: -0.5s;
+  }
+
+  @keyframes foot-step {
+    0%,
+    100% {
+      transform: translateY(3px) rotate(var(--a-down));
+    }
+    50% {
+      transform: translateY(-5px) rotate(var(--a-up));
+    }
+  }
+
+  @keyframes roll-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* 矮屏：压缩上下留白与徽章，保证粉色按钮完整可见 */
+  @media (max-height: 720px) {
+    .werk-stage {
+      padding: 52px 24px 36px;
+    }
+
+    .stack-wrap {
+      margin: 8px 0;
+    }
+
+    .roll-badge {
+      width: 70px;
+      height: 70px;
+      right: 20px;
+      bottom: 16px;
+    }
+  }
+
+  /* ================= 平板 / 手机：取消 sticky 换卡，改为静态画廊 ================= */
+  @media (max-width: 860px) {
+    .werk-scroll {
+      height: auto;
+    }
+
+    .werk-stage {
+      position: static;
+      height: auto;
+      padding: 84px 20px 70px;
+      gap: 34px;
+    }
+
+    .werk-title {
+      flex-wrap: wrap;
+      white-space: normal;
+      gap: 0 0.3em;
+    }
+
+    .stack-wrap {
+      width: 100%;
+      margin: 0;
+    }
+
+    .backs {
+      display: none;
+    }
+
+    .cards {
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .card {
+      margin: 0;
+      border-width: 7px;
+    }
+
+    .dots,
+    .roll-badge {
+      display: none;
+    }
+
+    /* 手机端无鼠标跟随，隐藏照片层 */
+    .hero-photo-layer {
+      display: none;
+    }
+  }
+
+  /* 减少动态效果：跑马灯与徽章停止，换卡逻辑由 JS 自动降级为静态 */
+  @media (prefers-reduced-motion: reduce) {
+    .wm-track {
+      animation: none;
+    }
+
+    .roll-badge svg {
+      animation: none;
+    }
+
+    .werk.is-live .card {
+      transition: none;
+    }
+
+    /* 减少动态：隐藏鼠标跟随照片 */
+    .hero-photo-layer {
+      display: none;
+    }
+
+  }
+
+  /* ================= 第三屏：项目总览网格（自首页迁入） ================= */
+  .projects-list {
+    scroll-margin-top: 84px;
+  }
+
+  .projects-list .section-header {
+    margin-bottom: 40px;
+  }
+
+  /* ---- 编辑风区块标题 ---- */
+  .section-header.editorial {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--color-blue);
+    margin-bottom: 14px;
+  }
+
+  .title-serif {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .section-desc {
+    margin-top: 12px;
+    font-size: 0.98rem;
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- 项目拼贴网格（左右错位） ---- */
+  .pgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(28px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .pcard {
+    display: block;
+    margin-bottom: clamp(40px, 6vw, 80px);
+  }
+
+  /* 右列卡片整体下沉，形成错位 */
+  .pcard:nth-child(even) {
+    margin-top: clamp(90px, 12vw, 180px);
+  }
+
+  /* 左列后续卡片轻微上提 + 内缩，打破整齐感 */
+  .pcard:nth-child(4n + 3) {
+    margin-top: -10px;
+    margin-left: 6%;
+  }
+
+  /* 部分右列卡片右侧再内缩一点 */
+  .pcard:nth-child(4n) {
+    margin-right: 4%;
+  }
+
+  .pcard-visual {
+    position: relative;
+  }
+
+  .pcard-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-bg-alt);
+  }
+
+  .pcard-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* 悬停：图片朝右上 / 左上 / 左下轻移（按卡片轮换方向） */
+  .pcard:nth-child(3n + 1):hover .pcard-media img {
+    transform: translate(10px, -10px) scale(1.03);
+  }
+
+  .pcard:nth-child(3n + 2):hover .pcard-media img {
+    transform: translate(-10px, -10px) scale(1.03);
+  }
+
+  .pcard:nth-child(3n):hover .pcard-media img {
+    transform: translate(-10px, 10px) scale(1.03);
+  }
+
+  /* 悬停：蓝色圆形小箭头浮现 */
+  .pcard-arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5) rotate(-30deg);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(27, 68, 224, 0.35);
+  }
+
+  .pcard-arrow svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pcard:hover .pcard-arrow,
+  .pcard:focus-visible .pcard-arrow {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  /* ---- 形象头像贴纸（照片右下角） ---- */
+  .mascot {
+    position: absolute;
+    z-index: 3;
+    right: -7%;
+    bottom: 2%;
+    width: clamp(100px, 27%, 156px);
+    display: block;
+    line-height: 0;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    will-change: transform;
+    filter: drop-shadow(0 10px 10px rgba(20, 20, 20, 0.18));
+    transition: filter 0.2s ease;
+  }
+
+  .mascot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mascot.pose-wow:hover {
+    animation: mascot-jump 0.6s ease-in-out;
+  }
+  @keyframes mascot-jump {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    30%      { transform: translateY(-16px) rotate(-5deg); }
+    55%      { transform: translateY(0) rotate(0deg); }
+    75%      { transform: translateY(-7px) rotate(3deg); }
+  }
+
+  .mascot.pose-love:hover {
+    animation: mascot-heartbeat 0.9s ease-in-out;
+  }
+  @keyframes mascot-heartbeat {
+    0%   { transform: scale(1); }
+    18%  { transform: scale(1.13); }
+    34%  { transform: scale(0.97); }
+    50%  { transform: scale(1.1); }
+    66%  { transform: scale(0.98); }
+    100% { transform: scale(1); }
+  }
+
+  .mascot.pose-think:hover {
+    animation: mascot-ponder 0.8s ease-in-out;
+  }
+  @keyframes mascot-ponder {
+    0%, 100% { transform: rotate(0deg); }
+    30%      { transform: rotate(-9deg) translateY(-3px); }
+    60%      { transform: rotate(6deg); }
+    80%      { transform: rotate(-3deg); }
+  }
+
+  .mascot.pose-happy:hover {
+    animation: mascot-sway 0.7s ease-in-out;
+  }
+  @keyframes mascot-sway {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    20%      { transform: rotate(-10deg) translateY(-4px); }
+    40%      { transform: rotate(8deg) translateY(0); }
+    60%      { transform: rotate(-8deg) translateY(-3px); }
+    80%      { transform: rotate(5deg); }
+  }
+
+  /* ---- 卡片说明区 ---- */
+  .pcard-cap {
+    padding: 16px 4px 0;
+  }
+
+  .pcard-tags {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .cap-role {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--color-text);
+  }
+
+  .cap-role.role-coordinate {
+    background: var(--color-lime);
+  }
+
+  .cap-role.role-lead {
+    background: var(--color-coral);
+    color: #fff;
+  }
+
+  .cap-role.role-execute {
+    background: var(--color-sage);
+  }
+
+  .cap-year {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-text-tertiary);
+  }
+
+  .pcard-name {
+    font-family: var(--font-sans);
+    font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--color-text);
+    margin-bottom: 6px;
+    transition: color 0.15s ease;
+  }
+
+  .pcard:hover .pcard-name {
+    color: var(--color-blue);
+  }
+
+  .pcard-intro {
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .pcard-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .cm {
+    font-size: 0.76rem;
+    color: var(--color-text-tertiary);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .cm b {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--color-blue);
+  }
+
+  /* ---- 迁入区块的响应式 ---- */
+  @media (max-width: 768px) {
+    .pgrid {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+    }
+    .pcard,
+    .pcard:nth-child(even),
+    .pcard:nth-child(4n + 3),
+    .pcard:nth-child(4n) {
+      margin-top: 0;
+      margin-left: 0;
+      margin-right: 0;
+      margin-bottom: 40px;
+    }
+    .mascot {
+      width: 80px;
+      right: 6px;
+      bottom: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pcard:hover .pcard-media img {
+      transform: none;
+    }
+    .mascot:hover {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const initWerkPage = () => {
+    const root = document.querySelector('.werk');
+    if (!root) return;
+
+    const scroll = root.querySelector('.werk-scroll');
+    const cards = Array.from(root.querySelectorAll('.card'));
+    const dots = Array.from(root.querySelectorAll('.dot'));
+    const backs = root.querySelector('.backs');
+    const cta = root.querySelector('.werk-cta');
+    const n = cards.length;
+    root.style.setProperty('--n', String(n));
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = () => window.matchMedia('(min-width: 861px)').matches;
+
+    // 每个项目对应的三层背板配色（电光蓝 + 站点撞色轮换）
+    const palettes = [
+      ['#1B44E0', '#E4352B', '#FFDD4A'],
+      ['#2E8B46', '#1B44E0', '#FF8FC4'],
+      ['#1B44E0', '#FF6B6B', '#C5E063'],
+      ['#E4352B', '#1B44E0', '#FFDD4A'],
+      ['#2E8B46', '#FF6B6B', '#1B44E0'],
+      ['#1B44E0', '#C5E063', '#E4352B'],
+      ['#7D8471', '#1B44E0', '#FF8FC4']
+    ];
+
+    let current = -1;
+    let live = false;
+
+    const paintBacks = (i) => {
+      const p = palettes[i % palettes.length];
+      backs.style.setProperty('--b1', p[0]);
+      backs.style.setProperty('--b2', p[1]);
+      backs.style.setProperty('--b3', p[2]);
+    };
+
+    const render = (i) => {
+      if (i === current) return;
+      current = i;
+      cards.forEach((card, k) => {
+        const state = k === i ? 'active' : k < i ? 'prev' : 'next';
+        card.dataset.state = state;
+      });
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      paintBacks(i);
+      const href = cards[i].getAttribute('href');
+      if (href) cta.setAttribute('href', href);
+    };
+
+    const update = () => {
+      if (!live) return;
+      const rect = scroll.getBoundingClientRect();
+      const total = scroll.offsetHeight - window.innerHeight;
+      const progress = Math.min(1, Math.max(0, -rect.top / total));
+      const i = Math.min(n - 1, Math.floor(progress * n));
+      render(i);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+
+    const enableLive = () => {
+      if (live) return;
+      live = true;
+      current = -1;
+      root.classList.add('is-live');
+      update();
+    };
+
+    const disableLive = () => {
+      if (!live) return;
+      live = false;
+      current = -1;
+      root.classList.remove('is-live');
+      cards.forEach((c) => delete c.dataset.state);
+      dots.forEach((d) => d.classList.remove('is-on'));
+    };
+
+    const setup = () => {
+      window.removeEventListener('scroll', onScroll);
+      if (!reduceMotion && isDesktop()) {
+        enableLive();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+      } else {
+        disableLive();
+      }
+    };
+
+    let rsz = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rsz);
+      rsz = setTimeout(setup, 200);
+    });
+
+    setup();
+  };
+
+  document.addEventListener('astro:page-load', initWerkPage);
+
+  // ============ 首屏鼠标跟随项目照片 ============
+  // 持续监听首屏内 pointermove，照片平滑跟随光标（transform 过渡 0.15s 产生牵引感），
+  // 鼠标累计移动 100px 切换到下一张照片（距离触发，非定时轮播）；新图放大淡入 + ±8° 倾斜，
+  // 旧图快速淡出；鼠标离开首屏淡出，停止移动则保持当前照片不再切换。
+  const initHeroPhotos = () => {
+    const hero = document.querySelector('.werk-hero');
+    if (!hero) return;
+
+    // 减少动态 / 移动端（触摸）不启用
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(max-width: 860px)').matches;
+    if (reduceMotion || isTouch) return;
+
+    const layer = hero.querySelector('#heroPhotoLayer');
+    if (!layer) return;
+    const photoA = layer.querySelector('.hero-photo-a');
+    const photoB = layer.querySelector('.hero-photo-b');
+
+    const photos = [
+      '/projects/hero-photos/1.jpg',
+      '/projects/hero-photos/2.jpg',
+      '/projects/hero-photos/3.jpg',
+      '/projects/hero-photos/4.jpg',
+      '/projects/hero-photos/5.jpg',
+      '/projects/hero-photos/6.jpg'
+    ];
+
+    // 预加载，避免切换时闪白
+    photos.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    const PHOTO_SIZE = 180;
+    const SWITCH_DIST = 100; // 累计移动多少 px 切换一张
+    const half = PHOTO_SIZE / 2;
+
+    let active = photoA;   // 当前显示的图片层
+    let nextIdx = 1;       // 下一张要显示的照片索引（初始显示 1.jpg，下一张为 2.jpg）
+    let lastX = null;
+    let lastY = null;
+    let accDist = 0;
+
+    // 将照片层定位到光标处（相对 hero 的坐标，居中于光标）
+    const placeAt = (x, y) => {
+      layer.style.transform = `translate(${(x - half).toFixed(1)}px, ${(y - half).toFixed(1)}px)`;
+    };
+
+    // 切换到下一张照片：在非激活层上换图、设旋转，然后交叉淡入淡出
+    const switchPhoto = () => {
+      const incoming = active === photoA ? photoB : photoA;
+      const src = photos[nextIdx];
+      nextIdx = (nextIdx + 1) % photos.length;
+
+      // 随机 ±8° 倾斜
+      const rot = (Math.random() * 16 - 8).toFixed(1);
+      incoming.style.setProperty('--rot', rot + 'deg');
+      incoming.src = src;
+
+      incoming.classList.add('is-active');
+      active.classList.remove('is-active');
+      active = incoming;
+    };
+
+    // 进入首屏：显示当前照片
+    hero.addEventListener('pointerenter', () => {
+      active.classList.add('is-active');
+    });
+
+    // 离开首屏：淡出并重置累计距离
+    hero.addEventListener('pointerleave', () => {
+      active.classList.remove('is-active');
+      lastX = null;
+      lastY = null;
+      accDist = 0;
+    });
+
+    // 持续跟随 + 距离触发切换
+    hero.addEventListener(
+      'pointermove',
+      (e) => {
+        // 确保进入时即显示（兜底 pointerenter 未触发的情况）
+        if (!active.classList.contains('is-active')) {
+          active.classList.add('is-active');
+        }
+
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        placeAt(x, y);
+
+        // 累计鼠标移动距离，达到阈值即切换
+        if (lastX !== null) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          accDist += Math.hypot(dx, dy);
+          if (accDist >= SWITCH_DIST) {
+            accDist = 0;
+            switchPhoto();
+          }
+        }
+        lastX = e.clientX;
+        lastY = e.clientY;
+      },
+      { passive: true }
+    );
+  };
+
+  document.addEventListener('astro:page-load', initHeroPhotos);
+</script>

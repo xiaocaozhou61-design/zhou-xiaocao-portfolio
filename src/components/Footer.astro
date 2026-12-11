@@ -1,0 +1,119 @@
+---
+import { siteInfo } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- 左侧大号手写签名（参考 Extrafazant 页脚布局） -->
+      <a href="/" class="footer-script" aria-label="xiaocao · 返回首页">xiaocao.</a>
+
+      <div class="footer-block">
+        <div class="eyebrow">联系</div>
+        <div class="footer-contact">
+          <a href={`mailto:${siteInfo.contact.email}`}>{siteInfo.contact.email}</a>
+          <span>微信：{siteInfo.contact.wechat}</span>
+        </div>
+      </div>
+      <div class="footer-block">
+        <div class="eyebrow">导航</div>
+        <div class="footer-nav">
+          <a href="/projects">项目</a>
+          <a href="/works">内容与传播</a>
+          <a href="/about">关于我</a>
+          <a href="/resume.pdf" download>简历下载</a>
+        </div>
+      </div>
+      <div class="footer-block">
+        <div class="eyebrow">声明</div>
+        <p class="footer-note">
+          本作品集内容（除标注外）均为本人原创。所有项目数据来自年终总结复盘文档。
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {siteInfo.name} · 用 Astro 构建</span>
+      <span class="decor-dot"></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 80px;
+    padding: 48px 0 24px;
+    background: var(--color-bg-alt);
+    border-top: var(--border-w) solid var(--color-text);
+  }
+
+  /* 左手写签名 + 右三栏，整体垂直居中 */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.5fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  /* 手写签名：蓝色连笔，尺寸对齐参考图（占满页脚主体高度） */
+  .footer-script {
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1;
+    color: var(--color-blue);
+    text-decoration: none;
+    justify-self: start;
+    transition: transform 0.3s ease;
+  }
+
+  .footer-script:hover {
+    transform: rotate(-3deg) scale(1.03);
+  }
+
+  .footer-block .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .footer-contact,
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .footer-contact a:hover,
+  .footer-nav a:hover {
+    color: var(--color-coral);
+  }
+
+  .footer-note {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .footer-script {
+      font-size: 3rem;
+    }
+  }
+</style>

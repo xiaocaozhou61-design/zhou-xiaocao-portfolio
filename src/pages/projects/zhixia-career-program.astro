@@ -1,0 +1,707 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 志夏青年职通计划项目专属页：布局与系列项目页一致（左侧文字列，右侧面板内嵌放映窗），
+// 右侧面板为浅紫色。本页为项目列表最后一页，底部导航回项目总览。
+const project = getProject('zhixia-career-program');
+if (!project) throw new Error('Project not found: zhixia-career-program');
+
+const photos = Array.from({ length: 6 }, (_, i) => `/projects/zhixia/${i + 1}.jpg`);
+
+// 左侧信息栏（docx 原文）
+const infoItems = [
+  { label: '项目周期', value: '约 3 个月' },
+  { label: '项目类型', value: '青年就业输送' },
+  { label: '项目角色', value: '学员管理模块负责人' },
+  { label: '负责阶段', value: '初筛 · 面试 · 营地' },
+  { label: '合作企业', value: '9 家' },
+  { label: '岗位数量', value: '20 个' },
+  { label: '企业方向', value: '传媒 · 商业集团等' },
+  { label: '项目关系', value: '学生 · 企业 · 项目方' }
+];
+
+// 关键复盘与改进（docx 原文）
+const actions = [
+  {
+    title: '从录取通知偏差中重建协作链路',
+    body: '一次录取结果在群内同步时，未提前沟通并收集学员营地信息，导致录取通知与后续营地安排之间出现衔接缺口。复盘后，我将问题从"某个环节是否做完"改为"这个动作是否让整体项目可以继续推进"。'
+  }
+];
+
+// 协作四原则（复盘沉淀）
+const principles = [
+  { lead: '重要事项先同步，再推进', rest: '对影响多个模块的重要信息，先在群内同步、确认关联方需求与下一步动作，再进入执行，减少信息差和返工。' },
+  { lead: '从全局理解模块职责', rest: '学员管理不只服务本模块，还影响营地准备、企业匹配和整体体验，需从项目全链路判断信息收集的时点与完整度。' },
+  { lead: '动作完成不等于交付完成', rest: '完成通知、建群或收表只是动作；真正需要确保的是信息准确、衔接顺畅，并能支撑下一环节达到目标。' },
+  { lead: '在精不在多', rest: '不为追求更多动作或更多人数而降低判断质量；优先保证每一个关键节点做到位。' }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="zhixia-page">
+    <!-- 右侧固定浅紫面板：内嵌放映窗 -->
+    <div class="purple-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`志夏青年职通计划现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：docx 原文内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 学员管理模块负责人</p>
+          <div class="hero-block">
+            <h1 class="big-title">志夏青年职通计划</h1>
+            <p class="serif-sub">青年就业输送 · 三期 / 9 家企业 / 20 个岗位</p>
+          </div>
+          <p class="hero-desc">
+            在面向应届毕业生的就业输送项目中，负责前段筛选、面试和营地学员管理，并从一次协作偏差中建立"先同步、再推进"的全局协作方法。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            志夏青年职通计划三期面向应届毕业生，通过项目方连接学生与企业，推动就业机会匹配与输送。项目周期约三个月，合作 9 家企业、提供 20 个岗位，涵盖传媒、商业集团等方向。我负责项目早期的学员管理工作，包括初筛、面试和营地阶段；后续就业输送阶段由其他同事继续跟进。
+          </p>
+        </section>
+
+        <!-- 职责 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责</div>
+          <ul class="dot-list">
+            {[
+              '统筹前段学员管理流程：报名信息收集、初筛、面试安排与营地阶段管理。',
+              '协调学员录取、营地信息、群内通知与后续项目节奏之间的衔接。',
+              '在协作中识别本模块对企业对接、营地安排及整体项目交付的影响。',
+              '参与复盘并将协作问题转化为后续可执行的沟通规则。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 核心挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">核心挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '就业匹配而非单向招募', rest: '项目是学生、企业与项目方之间的就业匹配：前段信息质量会直接影响后续企业输送。' },
+              { lead: '模块强关联', rest: '学员管理看似独立，实则与录取通知、营地安排、企业岗位匹配和整体项目节奏强相关。' },
+              { lead: '信息同步风险', rest: '项目周期长、参与角色多，若重要信息没有在关键节点同步，局部动作可能放大为整体交付风险。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键复盘与改进 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键复盘与改进</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <ul class="principles">
+            {principles.map((p, i) => (
+              <li style={`--i:${i + 1}`}><b>{p.lead}：</b>{p.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目成果</div>
+          <ul class="result-box">
+            {[
+              '完成三期约 3 个月的前段学员管理交付：初筛、面试、营地全流程落地。',
+              '支持 9 家企业、20 个岗位的就业匹配，衔接后续就业输送阶段。',
+              '从协作偏差中沉淀"先同步、再推进"的沟通规则，成为后续项目的协作方法。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '就业项目的前段筛选要为后段匹配负责', rest: '初筛和面试收集的信息应能支持后续岗位匹配，而不仅是决定是否录取。' },
+              { lead: '群内同步需要有明确目的', rest: '每一次关键信息发布都要说明需要谁确认、确认什么、何时进入下一步。' },
+              { lead: '长周期项目依赖节点化管理', rest: '将三个月项目拆成初筛、面试、营地、企业输送等节点，每个节点定义信息输入、负责人和交付标准。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 最底部：回到项目总览（本项目为列表最后一页） -->
+    <nav class="footer-nav-band">
+      <a href="/projects" class="next-link">
+        <span class="nav-label">7 个项目已看完 →</span>
+        <span class="nav-title">回到项目总览</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .zhixia-page {
+    position: relative;
+    --panel-purple: #e6d9f7; /* 浅紫面板 */
+  }
+
+  /* 固定浅紫面板：右侧半屏，滚动全程保持不变 */
+  .purple-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-purple);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：无边框，照片直接在面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 36s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+  }
+
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .principles li,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 浅紫圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--panel-purple);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.85rem, 0.95vw, 0.95rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-coral);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .principles b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* 关键复盘：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    margin-bottom: 30px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 协作四原则：浅紫底清单 */
+  .principles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 32px;
+    background: var(--panel-purple);
+    border-radius: 20px;
+  }
+
+  .principles li {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* 项目成果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定浅紫面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 左列文字滚动显现：从上方依次下移入场 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .zhixia-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .purple-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .big-title {
+      font-size: clamp(1.85rem, 9vw, 2.4rem);
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+  }
+
+  /* 桌面分栏：导语严格收在两行内 */
+  @media (min-width: 961px) {
+    .hero-desc {
+      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+
+  /* 窄分栏（刚过手机断点）：收紧列留白，保证两行放得下全文 */
+  @media (min-width: 961px) and (max-width: 1120px) {
+    .col-text {
+      padding: 0 26px;
+    }
+
+    .hero-desc {
+      max-width: none;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ClientRouter 无刷新换页：astro:page-load 在首次加载和每次换页后都会触发；
+  // 在其他页面运行时查询不到本页元素，自动跳过
+  const initZhixiaPage = () => {
+    const els = document.querySelectorAll('.zhixia-page .reveal');
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:page-load', initZhixiaPage);
+</script>

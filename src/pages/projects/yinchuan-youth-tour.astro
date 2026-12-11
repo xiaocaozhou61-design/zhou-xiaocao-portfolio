@@ -1,0 +1,690 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 银川青春行项目专属页：布局与系列项目页一致（左侧文字列，右侧面板内嵌放映窗），
+// 右侧面板为浅绿色。照片像电影一样连续滚动播放。
+const project = getProject('yinchuan-youth-tour');
+if (!project) throw new Error('Project not found: yinchuan-youth-tour');
+
+const photos = Array.from({ length: 10 }, (_, i) => `/projects/youth-tour/${i + 1}.png`);
+
+// 左侧信息栏
+const infoItems = [
+  { label: '项目类型', value: '企业参访系列活动' },
+  { label: '项目角色', value: '项目负责人' },
+  { label: '活动期数', value: '11 期' },
+  { label: '参访企业', value: '25 家' },
+  { label: '主题路线', value: '12 条' },
+  { label: '报名人数', value: '569 人' },
+  { label: '实际参与', value: '451 人' },
+  { label: '用户评分', value: '9.42 分' }
+];
+
+// 关键行动与迭代
+const actions = [
+  {
+    title: '设计 12 条主题参访路线',
+    body: '围绕宁夏本地产业特色设计路线：葡萄酒、特色文旅、枸杞、乡村振兴、数字经济与 AI、物流、乳业、环保与水务、硅基新材料、文化教育、新材料装备、商业综合体，让参访不止于"看一看"，而是建立系统的产业认知。'
+  },
+  {
+    title: '打通校企两端资源',
+    body: '一端对接 25 家本地代表性企业，确认参访内容与讲解安排；一端面向高校招募，最终覆盖本地高校 474 人、外地高校 95 人，年级以 2024/2025 级为主，分布合理。'
+  },
+  {
+    title: '与课程研发部门共建活动流程',
+    body: '把单次参访打磨成有结构的体验：行前导入、企业参观、高管/HR 交流、互动问答与行后复盘，让学生在有限时间内获得最大信息量。'
+  },
+  {
+    title: '沉淀可复制的执行机制',
+    body: '形成路线设计方法、企业对接清单、招募执行流程与现场带队脚本，使系列活动可以稳定复制、持续迭代。'
+  }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="tour-page">
+    <!-- 右侧固定浅绿面板：内嵌放映窗 -->
+    <div class="green-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`银川青春行现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：文字内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 项目负责人</p>
+          <div class="hero-block">
+            <h1 class="big-title">银川青春行</h1>
+            <p class="serif-sub">企业参访系列 · 11 期 / 25 家企业 / 12 条主题路线</p>
+          </div>
+          <p class="hero-desc">
+            让大学生走进宁夏本地代表性企业，在真实的产业现场建立职业认知，触发对未来方向的思考。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            银川青春行是企业参访系列活动，让大学生走进本地代表性企业，建立产业认知。作为项目负责人，我统筹路线设计、企业对接、高校招募与现场执行的全流程，目标是通过企业参访，让大学生建立对本地产业的真实认知，触发职业方向思考。
+          </p>
+        </section>
+
+        <!-- 职责与决策权 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责与决策权</div>
+          <ul class="dot-list">
+            {[
+              '统筹全流程：路线设计、企业对接、高校招募、现场执行。',
+              '决定每期参访主题与企业组合，平衡行业代表性与学生兴趣。',
+              '与企业确认参访内容、讲解人安排与接待细节。',
+              '与课程研发部门共建活动流程，确定各环节的时间与形式。',
+              '收集参与者反馈，持续优化路线与现场体验。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 核心挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">核心挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '路线同质化', rest: '12 条主题路线需要各有辨识度，避免学生觉得"去哪都一样"。' },
+              { lead: '参访深度', rest: '企业参访要解决"看什么、谁讲、怎么深入"三个问题，否则容易流于走马观花。' },
+              { lead: '多方协调', rest: '企业接待能力、高校组织节奏与学生时间需要持续对齐，任何一环变动都会影响落地。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键动作与迭代 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键动作与迭代</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目成果</div>
+          <ul class="result-box">
+            {[
+              '举办 11 期，报名 569 人、实际参与 451 人。',
+              '整体满意度 9.42 分。',
+              '覆盖 25 家宁夏本地代表性企业，横跨 12 条产业主题路线。',
+              '参与学生来自本地高校 474 人、外地高校 95 人，以 2024/2025 级为主。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '主题路线设计要避免同质化', rest: '每条路线都要有独特的记忆点——特色产业、代表性企业和差异化的参访内容。' },
+              { lead: '参访要解决三个问题', rest: '看什么（动线与点位）、谁讲（讲解人的资历与表达）、怎么深入（交流与互动设计），三者缺一就会流于表面。' },
+              { lead: 'B 端资源整合是长期资产', rest: '企业关系需要持续维护，一次好的参访体验会带来下一期的顺畅合作。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 最底部：下一个项目 -->
+    <nav class="footer-nav-band">
+      <a href="/projects/shanghai-study-tour" class="next-link">
+        <span class="nav-label">下一个项目 →</span>
+        <span class="nav-title">上海研学</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .tour-page {
+    position: relative;
+    --panel-green: #d3ecb6; /* 浅绿面板 */
+  }
+
+  /* 固定浅绿面板：右侧半屏，滚动全程保持不变 */
+  .green-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-green);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：无边框，照片直接在面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 48s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+  }
+
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 浅绿圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--panel-green);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.85rem, 0.95vw, 0.95rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-coral);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* 关键行动：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 项目成果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 左列文字滚动显现：从上方依次下移入场 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .tour-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .green-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .big-title {
+      font-size: clamp(1.85rem, 9vw, 2.4rem);
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+  }
+
+  /* 桌面分栏：导语严格收在两行内 */
+  @media (min-width: 961px) {
+    .hero-desc {
+      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+
+  /* 窄分栏（刚过手机断点）：收紧列留白，保证两行放得下全文 */
+  @media (min-width: 961px) and (max-width: 1120px) {
+    .col-text {
+      padding: 0 26px;
+    }
+
+    .hero-desc {
+      max-width: none;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ClientRouter 无刷新换页：astro:page-load 在首次加载和每次换页后都会触发；
+  // 在其他页面运行时查询不到本页元素，自动跳过
+  const initTourPage = () => {
+    const els = document.querySelectorAll('.tour-page .reveal');
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:page-load', initTourPage);
+</script>

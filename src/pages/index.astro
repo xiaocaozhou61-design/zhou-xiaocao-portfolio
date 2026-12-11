@@ -1,0 +1,1090 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteInfo } from '../data/site';
+
+// 大标题逐字微调，制造手写艺术字的呼吸感
+const titleB = [
+  { ch: '足', r: 0.9 },
+  { ch: '迹', r: -0.9 }
+];
+---
+
+<Layout>
+  <!-- ============ Hero 首屏（杂志拼贴风） ============ -->
+  <section class="hero">
+    <div class="hero-center">
+      <p class="hero-eyebrow rv" style="--d:0.15s">
+        <span class="eyebrow-dot"></span>
+        周小草 · 个人作品集
+      </p>
+
+      <h1 class="hero-title rv" style="--d:0.45s" aria-label="足迹">
+        <span class="line line-b">
+          {titleB.map((t, i) => (
+            <span class:list={['ch', { 'ch-blue': i === 1 }]} style={`--cr:${t.r}deg`}>{t.ch}</span>
+          ))}
+        </span>
+      </h1>
+
+      <p class="hero-lede rv" style="--d:0.8s">
+        关注青年成长与社会参与，<br />
+        把项目想法转化为具体的活动与体验。<br />
+        <span class="lede-roles">项目策划 / 招募运营 / 伙伴协作 / 现场执行</span>
+      </p>
+    </div>
+
+    <!-- 角落涂鸦 -->
+    <span class="doodle doodle-spark pop" style="--d:1.7s; --r:12deg" aria-hidden="true">✦</span>
+    <span class="doodle doodle-plus pop" style="--d:1.85s" aria-hidden="true">+</span>
+    <span class="doodle doodle-dot pop" style="--d:2s" aria-hidden="true"></span>
+
+    <!-- 鼠标轨迹贴纸层：JS 沿指针路径动态生成，贴纸短暂停留后淡出并被移除 -->
+    <div class="stk-trail" id="stkTrail" aria-hidden="true"></div>
+
+    <!-- 数据条：贴在首屏底边，作为第一页的收口 -->
+    <div class="stats-strip">
+      <div class="container stats-inner">
+        {siteInfo.stats.map((s, i) => (
+          <div class:list={['stat', { 'stat-first': i === 0 }]}>
+            <div class="stat-value">{s.value}</div>
+            <div class="stat-label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关于我（左照片拼贴 / 右介绍） ============ -->
+  <section class="about-section">
+    <div class="container about-grid">
+      <!-- 左：两张照片 + good-things 贴纸（悬停任意元素，其余两个被"推开"） -->
+      <div class="about-visual">
+        <div class="about-photo about-photo-main">
+          <img src="/about/1.jpg" alt="周小草在公路上跳跃的照片" loading="lazy" />
+        </div>
+        <div class="about-photo about-photo-sub">
+          <img src="/about/group.jpg" alt="周小草和伙伴们在活动现场的合照" loading="lazy" />
+        </div>
+        <span class="about-sticker" aria-hidden="true">
+          <img src="/works/stickers/make-it-happen.png" alt="" loading="lazy" />
+        </span>
+      </div>
+
+      <!-- 右：介绍文字 -->
+      <div class="about-text">
+        <p class="about-eyebrow">关于我</p>
+        <h2 class="about-name">周小草</h2>
+        <p class="about-roles">青年活动操盘手 · 项目管理 / 教育·体验设计 / 内容运营 / 视觉设计</p>
+        <p class="about-desc">
+          一家做大学生职业生涯教育的公益组织项目经理，2 年时间从执行成长为操盘手。<br>
+          统筹过 70+ 期活动、服务 1500+ 人次，沉淀出多份<span class="nowrap">SOP 与方法论。</span>
+        </p>
+        <a href="/resume.pdf" download class="about-resume">
+          下载简历
+          <span class="about-resume-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 站点导览（三张彩色海报卡，对应三个主栏目） ============ -->
+  <section class="explore-section">
+    <div class="container">
+      <div class="explore-head">
+        <p class="explore-eyebrow">站点导览</p>
+        <h2 class="explore-title">
+          <span class="t-bold">三个板块</span><span class="t-serif">任你逛</span>
+        </h2>
+      </div>
+
+      <div class="explore-row">
+        <a href="/projects" class="svc-card svc-blue">
+          <span class="svc-photo">
+            <img src="/projects/douyin-hackathon.png" alt="黑客松项目现场" loading="lazy" />
+          </span>
+          <span class="svc-label">
+            <span class="svc-name">项目</span>
+            <span class="svc-sub">每一段经历，完整复盘</span>
+          </span>
+        </a>
+
+        <a href="/works" class="svc-card svc-coral">
+          <span class="svc-photo">
+            <img src="/about/2.jpg" alt="活动现场照片" loading="lazy" />
+          </span>
+          <span class="svc-label">
+            <span class="svc-name">内容与传播</span>
+            <span class="svc-sub">文章、视觉与账号运营</span>
+          </span>
+        </a>
+
+        <a href="/about" class="svc-card svc-lime">
+          <span class="svc-photo">
+            <img src="/about/1.jpg" alt="周小草的照片" loading="lazy" />
+          </span>
+          <span class="svc-label">
+            <span class="svc-name">关于我</span>
+            <span class="svc-sub">一分钟认识周小草</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="explore-more">
+        <a href="/projects" class="explore-more-link">
+          了解更多
+          <span class="more-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ================= Hero ================= */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 76px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 90px;
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+
+  .hero-center {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text);
+    margin-bottom: 26px;
+  }
+
+  .eyebrow-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    display: inline-block;
+  }
+
+  /* 艺术字大标题：衬线醒目大字 */
+  .hero-title {
+    font-size: clamp(4.5rem, 15vw, 12rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 34px;
+    color: var(--color-text);
+  }
+
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .line-b .ch {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-weight: 900;
+  }
+
+  /* 逐字动效：旋转角来自 inline 的 --cr，弹性曲线带过冲 */
+  .hero-title .ch {
+    transform: rotate(var(--cr, 0deg));
+    transition: transform 0.4s cubic-bezier(0.34, 1.65, 0.5, 1);
+  }
+
+  /* 悬停时持续推拉升降（水波纹感），移开后由 transition 弹回原状 */
+  .hero-title .ch:hover {
+    animation: ch-ripple 0.7s ease-in-out infinite;
+  }
+
+  /* 推拉升降的水波纹：纵向拉伸上推 → 压缩回落，循环波动 */
+  @keyframes ch-ripple {
+    0%, 100% { transform: rotate(var(--cr, 0deg)) translateY(0) scaleY(1); }
+    30%      { transform: rotate(var(--cr, 0deg)) translateY(-0.05em) scaleY(1.15); }
+    60%      { transform: rotate(var(--cr, 0deg)) translateY(0.04em) scaleY(0.86); }
+    85%      { transform: rotate(var(--cr, 0deg)) translateY(-0.02em) scaleY(1.06); }
+  }
+
+  /* 「迹」字蓝色，「足」字保持默认黑色 */
+  .hero-title .ch-blue {
+    color: var(--color-blue);
+  }
+
+  .hero-lede {
+    font-family: var(--font-serif);
+    font-size: clamp(0.92rem, 1.1vw, 1.12rem);
+    line-height: 1.7;
+    color: #4A4741;
+    max-width: 780px;
+    margin: 0 auto 38px;
+  }
+
+  .lede-roles {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.88em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+
+  /* 涂鸦 */
+  .doodle {
+    position: absolute;
+    z-index: 1;
+    color: var(--color-blue);
+    pointer-events: none;
+  }
+
+  .doodle-spark {
+    top: 13%;
+    right: 15%;
+    font-size: 1.7rem;
+    transform: rotate(12deg);
+  }
+
+  .doodle-plus {
+    bottom: 24%;
+    right: 9%;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: var(--color-sticker-green);
+  }
+
+  .doodle-dot {
+    top: 22%;
+    left: 11%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-sticker-red);
+  }
+
+  /* ================= Hero 入场动效 ================= */
+  /* 文字类：淡入 + 从上方滑入，--d 控制延迟 */
+  .rv {
+    opacity: 0;
+    animation: rv-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+  }
+
+  @keyframes rv-in {
+    from { opacity: 0; transform: translateY(-26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 贴纸类：带旋转的弹性弹出，--r 为最终倾斜角 */
+  .pop {
+    opacity: 0;
+    animation: pop-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
+  }
+
+  @keyframes pop-in {
+    0%   { opacity: 0; transform: scale(0) rotate(calc(var(--r, 0deg) - 24deg)); }
+    60%  { opacity: 1; transform: scale(1.1) rotate(calc(var(--r, 0deg) + 5deg)); }
+    100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+  }
+
+  /* ============ 标题区 ============ */
+  .hero-title {
+    margin-bottom: 34px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .pop {
+      animation: none;
+      opacity: 1;
+    }
+    /* 减少动态：标题 hover 动效关闭，保持原样 */
+    .hero-title .ch {
+      transition: none;
+    }
+    .hero-title .ch:hover {
+      animation: none;
+      transform: rotate(var(--cr, 0deg));
+    }
+  }
+
+  /* ================= 数据条（贴在首屏底边，全宽出血） ================= */
+  .stats-strip {
+    /* flex 居中容器里负 margin 出血不可靠，用 100vw + 50% 位移实现全宽出血；
+       hero 的 overflow:hidden 会收掉 100vw 多出的滚动条宽度，不产生横向滚动。
+       底边留 32px 呼吸，不顶死屏幕边缘 */
+    width: 100vw;
+    margin: 40px calc(50% - 50vw) -58px;
+    border-top: 2px solid var(--color-text);
+    border-bottom: 2px solid var(--color-text);
+    background: var(--color-bg);
+    position: relative;
+    z-index: 2;
+  }
+
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat {
+    padding: 30px 20px;
+    text-align: center;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .stat-first {
+    border-left: none;
+  }
+
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--color-blue);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.05em;
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width: 768px) {
+    .hero {
+      min-height: auto;
+      flex-direction: column;
+      padding: 48px 16px 56px;
+    }
+    .doodle-spark {
+      right: 7%;
+      top: 5%;
+    }
+    .doodle-plus,
+    .doodle-dot {
+      display: none;
+    }
+    .stats-inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 数据条在手机端同样左右出血，底边留呼吸 */
+    .stats-strip {
+      margin: 36px calc(50% - 50vw) -24px;
+    }
+    .stat {
+      padding: 22px 14px;
+    }
+    .stat:nth-child(3) {
+      border-left: none;
+    }
+    .stat:nth-child(n+3) {
+      border-top: 1px solid var(--color-border);
+    }
+    .hero-lede {
+      margin-bottom: 36px;
+    }
+    .hero-lede br {
+      display: none;
+    }
+  }
+
+  /* ================= 关于我（左照片拼贴 / 右介绍） ================= */
+  .about-section {
+    background: var(--color-bg);
+    padding: clamp(92px, 13vh, 150px) 0 clamp(120px, 16vh, 180px);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 64px);
+    align-items: center;
+  }
+
+  /* ---- 左：照片拼贴（参照参考图：照片占满左半，两大照片并排轻叠，贴纸卡在交界空隙） ---- */
+  .about-visual {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* 照片：白框拍立得（无黑描边） */
+  .about-photo {
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 14px 30px rgba(20, 20, 20, 0.12);
+    padding: 10px 10px 14px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  /* ---- 悬停动效（纯 CSS）：被悬停的元素回正，其余两个被"推开"并缩小 ----
+     transform 只在初始构图附近摆动，不影响布局；手机端无 hover 保持静态。 */
+  .about-photo,
+  .about-sticker {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* 后层大照片：位移最小，基础倾斜保留 */
+  .about-photo-main {
+    width: 58%;
+    position: relative;
+    z-index: 1;
+    transform: rotate(-2.5deg);
+  }
+
+  /* 前层小照片：位移最大 */
+  .about-photo-sub {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    width: 52%;
+    z-index: 2;
+    transform: rotate(3deg);
+  }
+
+  /* 贴纸：骑在两张照片的交界处（主图右缘 × 副图上缘），像徽章一样别在边框上 */
+  .about-sticker {
+    position: absolute;
+    right: 30%;
+    top: 42%;
+    width: clamp(110px, 23%, 140px);
+    z-index: 3;
+    line-height: 0;
+    filter: drop-shadow(0 6px 10px rgba(20, 20, 20, 0.16));
+    transform: rotate(-5deg);
+  }
+
+  .about-sticker img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 悬停状态由 JS 写入 .about-visual 的 data-hover 属性（main / sticker / sub），
+     比纯 :has() 选择器兼容性更稳；transform 只在初始构图附近摆动，不影响布局。 */
+  .about-visual[data-hover='main'] .about-photo-main {
+    transform: rotate(-1deg) scale(1.02);
+  }
+
+  .about-visual[data-hover='main'] .about-sticker {
+    transform: translateX(30px) rotate(-5deg) scale(0.88);
+  }
+
+  .about-visual[data-hover='main'] .about-photo-sub {
+    transform: translateX(34px) rotate(3deg) scale(0.92);
+  }
+
+  .about-visual[data-hover='sticker'] .about-sticker {
+    transform: rotate(0deg) scale(1.08);
+  }
+
+  .about-visual[data-hover='sticker'] .about-photo-main {
+    transform: translateX(-30px) rotate(-2.5deg) scale(0.92);
+  }
+
+  .about-visual[data-hover='sticker'] .about-photo-sub {
+    transform: translateX(30px) rotate(3deg) scale(0.92);
+  }
+
+  .about-visual[data-hover='sub'] .about-photo-sub {
+    transform: rotate(1.2deg) scale(1.02);
+  }
+
+  .about-visual[data-hover='sub'] .about-sticker {
+    transform: translateX(-30px) rotate(-5deg) scale(0.88);
+  }
+
+  .about-visual[data-hover='sub'] .about-photo-main {
+    transform: translateX(-34px) rotate(-2.5deg) scale(0.92);
+  }
+
+  /* ---- 右：介绍文字（参照参考图：整块居中对齐） ---- */
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-family: var(--font-sans);
+  }
+
+  /* 眉题：衬线常规体，如参考图「Wie wij zijn」 */
+  .about-eyebrow {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+  }
+
+  .about-name {
+    font-size: clamp(2.6rem, 4.8vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 14px;
+  }
+
+  .about-roles {
+    font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.55;
+    margin-bottom: 18px;
+    /* 宽屏保持一行；窄屏放不下时再自动均衡断行 */
+    width: max-content;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+
+  .about-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+    line-height: 1.9;
+    color: var(--color-text-secondary);
+    /* 宽屏下第一句话保持一行；窄屏放不下再自动换行 */
+    width: max-content;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* 结尾「SOP 与方法论。」整体不拆行，避免「方法论。」断成孤字 */
+  .about-desc .nowrap {
+    white-space: nowrap;
+  }
+
+  /* 下载简历：介绍段落下的实心按钮（居中，同参考图蓝色矩形按钮） */
+  .about-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 13px 24px;
+    background: var(--color-blue);
+    color: #fff;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .about-resume-arrow {
+    display: inline-flex;
+    transition: transform 0.25s ease;
+  }
+
+  .about-resume-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .about-resume:hover {
+    background: var(--color-text);
+    transform: translateY(-2px);
+  }
+
+  .about-resume:hover .about-resume-arrow {
+    transform: translateY(2px);
+  }
+
+  /* 关于我：小屏改单列，照片拼贴居中收窄 */
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    .about-visual {
+      max-width: 360px;
+      margin-bottom: 8%;
+    }
+  }
+
+  /* ================= 站点导览（三张彩色海报卡，标题+三卡+按钮收进一屏） ================= */
+  .explore-section {
+    background: var(--color-bg);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    padding: clamp(20px, 4vh, 56px) 0;
+  }
+
+  .explore-section .container {
+    width: 100%;
+  }
+
+  .explore-head {
+    text-align: center;
+    margin-bottom: clamp(16px, 3.6vh, 56px);
+  }
+
+  .explore-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .explore-title {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.1;
+    color: var(--color-text);
+  }
+
+  .explore-title .t-bold {
+    font-family: var(--font-sans);
+    font-weight: 900;
+  }
+
+  .explore-title .t-serif {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-style: italic;
+    margin-left: 0.18em;
+  }
+
+  /* ---- 三卡横排：紧凑排列，默认 -5° / 0° / +4°，手工拼贴感 ---- */
+  .explore-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(16px, 2.2vw, 28px);
+  }
+
+  .svc-card {
+    display: block;
+    width: clamp(218px, 21.5vw, 284px);
+    padding: 10px 10px 0;
+    border-radius: 3px;
+    text-decoration: none;
+    /* 柔和减速：抬起与回落共用 0.3s，快速掠过时上一张回落、下一张抬起，过渡连贯 */
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .svc-blue {
+    background: var(--color-blue);
+    transform: rotate(-5deg);
+  }
+
+  .svc-coral {
+    background: var(--color-coral);
+    transform: rotate(0deg);
+  }
+
+  .svc-lime {
+    background: var(--color-lime);
+    transform: rotate(4deg);
+  }
+
+  .svc-photo {
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .svc-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 6 / 7;
+    object-fit: cover;
+  }
+
+  .svc-label {
+    display: block;
+    text-align: center;
+    padding: 12px 8px 14px;
+  }
+
+  .svc-name {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .svc-sub {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(0.82rem, 1vw, 0.95rem);
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+
+  /* 浅绿卡上用深色文字保证对比度 */
+  .svc-lime .svc-name {
+    color: var(--color-text);
+  }
+
+  .svc-lime .svc-sub {
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- 悬停 / 键盘聚焦：挑起纸卡——放大 1.06、上移 12px、转正，并压在其他卡之上 ----
+     transform 不改变布局，其他卡片保持原位，不会被挤动；
+     flex 子元素可直接用 z-index，聚焦态与悬停一致，方便键盘操作。 */
+  .svc-card:hover,
+  .svc-card:focus-visible {
+    transform: rotate(0deg) translateY(-12px) scale(1.06);
+    z-index: 5;
+  }
+
+  .svc-card:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+  }
+
+  /* ---- 了解更多 ---- */
+  .explore-more {
+    text-align: center;
+    margin-top: clamp(16px, 3.6vh, 48px);
+  }
+
+  .explore-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .more-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    background: var(--color-blue);
+    transition: transform 0.25s ease;
+  }
+
+  .more-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .explore-more-link:hover .more-arrow {
+    transform: translateX(6px);
+  }
+
+  /* 导览：小屏改竖排，保留各自倾斜角，点击正常进入；三卡自然排列，不强制一屏 */
+  @media (max-width: 768px) {
+    .explore-section {
+      min-height: 0;
+      padding: 56px 0 72px;
+    }
+
+    .explore-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .svc-card {
+      width: min(100%, 320px);
+    }
+  }
+</style>
+
+<style is:global>
+  /* ============ 鼠标轨迹贴纸（cursor sticker trail） ============
+     节点由 JS 动态创建，样式必须全局，不能使用 Astro 作用域选择器 */
+
+  /* 整屏轨迹层：不接收任何指针事件，完全不影响按钮和链接点击 */
+  .stk-trail {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* 外层负责定位到鼠标坐标（JS 只写 --x/--y），内层播放生命周期动画，
+     两层 transform 互不覆盖 */
+  .trk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    line-height: 0;
+    transform: translate3d(var(--x), var(--y), 0) translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+
+  .trk-inner {
+    display: block;
+    width: var(--s, 46px);
+    height: auto;
+    transform-origin: 50% 50%;
+    /* 先快后慢，模拟被抛出去后减速的惯性 */
+    animation: trk-life var(--dur, 1s) cubic-bezier(0.22, 0.68, 0.31, 1) forwards;
+    filter: drop-shadow(0 4px 6px rgba(20, 20, 20, 0.14));
+  }
+
+  .trk-inner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 抛出式：从生成点沿指针移动方向（--tx/--ty）飞出，边飞边持续自转，
+     不再停留在生成位置，末端缩小淡出，结束后 JS 移除节点 */
+  @keyframes trk-life {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.35) rotate(var(--r0, 0deg)); }
+    16%  { opacity: 1; transform: translate(calc(var(--tx, 0px) * 0.42), calc(var(--ty, 0px) * 0.42)) scale(1.05) rotate(var(--r1, 0deg)); }
+    48%  { opacity: 1; transform: translate(calc(var(--tx, 0px) * 0.74), calc(var(--ty, 0px) * 0.74)) scale(1) rotate(var(--r2, 0deg)); }
+    100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.5) rotate(var(--r3, 0deg)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* 减少动态：轨迹贴纸不生成（JS 同时会跳过），此处兜底不显示 */
+    .stk-trail {
+      display: none;
+    }
+  }
+</style>
+<script>
+  // ============ 「关于我」悬停推开动效 ============
+  // 鼠标悬停在照片/贴纸上时，往 .about-visual 写入 data-hover="main|sticker|sub"，
+  // 其余两个元素被"推开"并缩小（位移量见 CSS）；移出后删除属性，0.45s 恢复原位。
+  // document 级委托只绑定一次，事件里重新查询当前文档元素（ClientRouter 换页后 DOM 已更换）。
+  if (!window.__xcAboutHoverBound) {
+    window.__xcAboutHoverBound = true;
+    const canHover = window.matchMedia('(hover: hover)').matches; // 手机端保持静态拼贴
+
+    const partName = (el) =>
+      el.classList.contains('about-photo-main')
+        ? 'main'
+        : el.classList.contains('about-photo-sub')
+          ? 'sub'
+          : 'sticker';
+
+    document.addEventListener('pointerover', (e) => {
+      if (!canHover) return;
+      const partEl = e.target instanceof Element ? e.target.closest('.about-photo, .about-sticker') : null;
+      if (!partEl) return;
+      const visual = partEl.closest('.about-visual');
+      if (visual) visual.dataset.hover = partName(partEl);
+    });
+
+    document.addEventListener('pointerout', (e) => {
+      if (!canHover) return;
+      const partEl = e.target instanceof Element ? e.target.closest('.about-photo, .about-sticker') : null;
+      if (!partEl) return;
+      const visual = partEl.closest('.about-visual');
+      // 只有当指针真正离开该元素（而不是移入其内部子元素）时才复位
+      if (visual && !visual.contains(e.relatedTarget)) delete visual.dataset.hover;
+    });
+  }
+
+  // ============ 鼠标轨迹贴纸（cursor sticker trail，仅首页） ============
+  // 站点启用 ClientRouter 无刷新换页：本模块只执行一次，window 监听只绑定一次；
+  // 每次指针事件里重新查询当前文档中的轨迹层，客户端导航回到首页后依然可用。
+  // 持续监听全局 pointermove：仅在首屏 hero 区域内、每移动约 130px 就在当前坐标
+  // 生成一张贴纸，沿移动路径形成连续轨迹；贴纸沿移动方向被"抛出"（先快后慢、
+  // 边飞边自转），末端缩小淡出后由 animationend 移除节点。静止时不生成。
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // 素材轮换：5 张手绘文字/卡通贴纸，依次循环，不成组出现
+    // fit 为视觉补偿：素材内主体占画布偏小的略微放大，保证看起来等大
+    const POOL = [
+      { src: '/mascots/trail-goodthings.png', fit: 1 }, // 让好事发生
+      { src: '/mascots/trail-action.png',     fit: 1 }, // 一起行动
+      { src: '/mascots/trail-happen.png',     fit: 1 }, // MAKE IT HAPPEN
+      { src: '/mascots/trail-impact.png',     fit: 1 }, // SMALL ACTS BIG IMPACT
+      { src: '/mascots/trail-firerun.png',    fit: 1 }  // 奔跑火苗
+    ];
+
+    // 尺寸基准：和标题第一个字「足」的实际渲染高度几乎一样大
+    const measureHuan = () => {
+      const ch = document.querySelector('.line-b .ch');
+      const h = ch ? ch.getBoundingClientRect().height : 0;
+      return h > 20 ? h : 46;
+    };
+
+    const SPACING = 130;     // 每移动约 130px 生成一张，避免每帧大量生成
+    const MAX_ALIVE = 36;   // 同屏数量兜底
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    let poolIdx = Math.floor(Math.random() * POOL.length);
+    let lastX = null;
+    let lastY = null;
+    let dirX = 0;           // 最近的移动方向（单位向量，低通平滑）
+    let dirY = 0;
+    let lastSpawnX = null;  // 上一张生成的位置
+    let lastSpawnY = null;
+    let alive = 0;
+
+    const spawn = (x, y, trail) => {
+      const item = POOL[poolIdx % POOL.length];
+      poolIdx += 1;
+
+      // 与「足」字等高为上限，向下随机浮动，贴纸大小不等但最大不超过现在
+      const size = measureHuan() * item.fit * rand(0.7, 1.12);
+      const dur = rand(0.9, 1.2);
+
+      // 抛出向量：沿指针移动方向飞出 48–96px，略向下沉模拟抛物；
+      // 还没有方向信息（第一次移动）时随机抛向一个方位
+      let dx = dirX;
+      let dy = dirY;
+      if (dx === 0 && dy === 0) {
+        const a = rand(0, Math.PI * 2);
+        dx = Math.cos(a);
+        dy = Math.sin(a);
+      }
+      const dist = rand(48, 96);
+      const tx = dx * dist + rand(-12, 12);
+      const ty = dy * dist + rand(-8, 20);
+
+      // 旋转：整段抛出过程持续自转，方向和幅度每张不同
+      const spin = rand(55, 130) * (Math.random() < 0.5 ? -1 : 1);
+      const r0 = rand(-25, 25);
+      const r1 = r0 + spin * 0.4;
+      const r2 = r0 + spin * 0.75;
+      const r3 = r0 + spin;
+
+      // 外层定位、内层播动画，两层 transform 互不干扰
+      const outer = document.createElement('span');
+      outer.className = 'trk';
+      outer.style.setProperty('--x', (x + rand(-4, 4)).toFixed(1) + 'px');
+      outer.style.setProperty('--y', (y + rand(-4, 4)).toFixed(1) + 'px');
+
+      const inner = document.createElement('span');
+      inner.className = 'trk-inner';
+      inner.style.setProperty('--s', size.toFixed(0) + 'px');
+      inner.style.setProperty('--dur', dur.toFixed(2) + 's');
+      inner.style.setProperty('--tx', tx.toFixed(1) + 'px');
+      inner.style.setProperty('--ty', ty.toFixed(1) + 'px');
+      inner.style.setProperty('--r0', r0.toFixed(1) + 'deg');
+      inner.style.setProperty('--r1', r1.toFixed(1) + 'deg');
+      inner.style.setProperty('--r2', r2.toFixed(1) + 'deg');
+      inner.style.setProperty('--r3', r3.toFixed(1) + 'deg');
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = '';
+      inner.appendChild(img);
+
+      outer.appendChild(inner);
+      trail.appendChild(outer);
+      alive += 1;
+
+      // 动画播完即移除；超时兜底，保证任何情况下节点都不残留
+      let removed = false;
+      const cleanup = () => {
+        if (removed) return;
+        removed = true;
+        outer.remove();
+        alive = Math.max(0, alive - 1);
+      };
+      inner.addEventListener('animationend', cleanup, { once: true });
+      window.setTimeout(cleanup, dur * 1000 + 300);
+
+      // 极端情况下同屏超限，移除最老的一张
+      if (alive > MAX_ALIVE) {
+        const oldest = trail.querySelector('.trk');
+        if (oldest) oldest.remove();
+        alive -= 1;
+      }
+    };
+
+    // window 监听只绑定一次；事件里重新查询轨迹层（跨页面导航后 DOM 已更换）
+    if (!window.__xcTrailBound) {
+      window.__xcTrailBound = true;
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          const trail = document.getElementById('stkTrail');
+          if (!trail || !trail.isConnected) return; // 非首页（层不在文档中）时不生成
+
+          const x = e.clientX;
+          const y = e.clientY;
+
+          // 只在首屏 hero 区域内生成：页面下滑 hero 滚出视口后，
+          // 指针坐标不再命中其矩形，自然停止生成
+          const heroEl = trail.closest('.hero');
+          if (heroEl) {
+            const hr = heroEl.getBoundingClientRect();
+            if (x < hr.left || x > hr.right || y < hr.top || y > hr.bottom) {
+              lastX = x; // 同步坐标，避免回到 hero 时方向跳变
+              lastY = y;
+              return;
+            }
+          }
+
+          // 低通平滑出最近移动方向，供贴纸抛出使用
+          if (lastX !== null) {
+            const vx = x - lastX;
+            const vy = y - lastY;
+            const len = Math.hypot(vx, vy);
+            if (len > 0.5) {
+              dirX = dirX * 0.45 + (vx / len) * 0.55;
+              dirY = dirY * 0.45 + (vy / len) * 0.55;
+              const dl = Math.hypot(dirX, dirY) || 1;
+              dirX /= dl;
+              dirY /= dl;
+            }
+          }
+          lastX = x;
+          lastY = y;
+
+          // 距离驱动：距上一张贴纸每移动约 130px 就生成一张，形成连续轨迹；
+          // 静止不移动时不生成
+          if (lastSpawnX !== null) {
+            const mdx = x - lastSpawnX;
+            const mdy = y - lastSpawnY;
+            if (mdx * mdx + mdy * mdy < SPACING * SPACING) return;
+          }
+          lastSpawnX = x;
+          lastSpawnY = y;
+          spawn(x, y, trail);
+        },
+        { passive: true }
+      );
+    }
+  }
+</script>

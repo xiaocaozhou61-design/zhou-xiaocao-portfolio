@@ -1,0 +1,771 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getProject } from '../../data/projects';
+
+// 上海研学项目专属页：布局与系列项目页一致（左侧文字列，右侧面板内嵌放映窗），
+// 右侧面板为浅粉色。照片像电影一样连续滚动播放。
+// 本页特色：筛选漏斗区块（234 报名 → 15 最终入选）。
+const project = getProject('shanghai-study-tour');
+if (!project) throw new Error('Project not found: shanghai-study-tour');
+
+const photos = Array.from({ length: 8 }, (_, i) => `/projects/shanghai-study/${i + 1}.jpg`);
+
+// 左侧信息栏（docx 原文）
+const infoItems = [
+  { label: '项目时间', value: '1 月 19 日 – 24 日' },
+  { label: '项目类型', value: '异地研学' },
+  { label: '项目角色', value: '学员管理模块负责人' },
+  { label: '最终学员', value: '15 人' },
+  { label: '报名人数', value: '234 人' },
+  { label: '合作方', value: 'MBA 商学院（匿名）' },
+  { label: '核心工具', value: '飞书自动化 · AI 辅助' },
+  { label: '其他职责', value: '现场执行支持' }
+];
+
+// 筛选漏斗（docx 数据）
+const funnel = [
+  { label: '报名人数', value: 234, note: '' },
+  { label: '家庭经济困难维度初筛', value: 85, note: '' },
+  { label: '5 个基础维度筛选', value: 61, note: '3 人待定' },
+  { label: '后续综合筛选通过', value: 46, note: '13 人待定' },
+  { label: '进入面试群', value: 44, note: '1 人放弃' },
+  { label: '最终赴上海研学', value: 15, note: '' }
+];
+
+// 关键行动（docx 原文）
+const actions = [
+  {
+    title: '将筛选流程自动化',
+    body: '使用飞书整理学员信息与筛选节点，以 AI 辅助完成家庭困难证明、是否出过宁夏等客观条件的初筛，并汇总面试评分。自动化重点节省了人工核对客观维度的时间，使团队能将精力投入动机、意愿和匹配度判断。'
+  },
+  {
+    title: '用多维标准平衡公平与适配',
+    body: '通过客观资格、动机、实践经历、沟通与健康情况、全程参与承诺等维度筛选，避免只按成绩或单一困难标准录取；同时保留待定状态，给复杂个案留出进一步判断空间。'
+  },
+  {
+    title: '将自由活动风险转化为团队规则',
+    body: '研学期间出现一名学生自由活动后延误集合。确认所有学生回到营地后立即召开复盘会，并在每天晚间持续讨论规则执行是否合理。最终由全体学员明确承诺后续不再发生类似延误，强化异地研学中的时间意识和集体责任。'
+  }
+];
+---
+
+<Layout title={`${project.name} · 周小草作品集`} description={project.tagline} showChrome={false}>
+  <article class="study-page">
+    <!-- 右侧固定浅粉面板：内嵌放映窗 -->
+    <div class="pink-panel">
+      <div class="film-window">
+        <div class="film-strip">
+          {photos.map((src, i) => (
+            <div class="cell">
+              <img src={src} alt={`上海研学现场照片 ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+            </div>
+          ))}
+          {photos.map((src, i) => (
+            <div class="cell" aria-hidden="true">
+              <img src={src} alt="" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上返回按钮 -->
+    <a class="back-fab" href="/projects" aria-label="返回项目列表">←</a>
+
+    <div class="stage">
+      <!-- ============ 左列：docx 原文内容 ============ -->
+      <div class="col-text">
+        <!-- 首屏 -->
+        <header class="sec sec-hero reveal">
+          <p class="eyebrow-serif">活动与品牌策划作品集案例 · 学员管理模块负责人</p>
+          <div class="hero-block">
+            <h1 class="big-title">上海研学</h1>
+            <p class="serif-sub">异地研学 · 234 人报名 / 15 人入选 / 飞书自动化筛选</p>
+          </div>
+          <p class="hero-desc">
+            为 15 名宁夏大学生赴上海研学搭建筛选、评分与学员管理流程，并用飞书自动化减少客观条件初筛的重复劳动。
+          </p>
+        </header>
+
+        <!-- 项目信息 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目信息</div>
+          <dl class="info-grid">
+            {infoItems.map((it, i) => (
+              <div class="info-item" style={`--i:${i}`}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- 背景与目标 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目背景与目标</div>
+          <p class="para">
+            项目与某 MBA 商学院合作，组织 15 名宁夏大学生赴上海开展研学。作为学员管理模块负责人，我承担招募、初筛、面试评分、录取后学员管理及现场执行支持等工作。合作方名称按信息保护要求不公开。
+          </p>
+        </section>
+
+        <!-- 职责与决策权 -->
+        <section class="sec reveal">
+          <div class="eyebrow">我的职责</div>
+          <ul class="dot-list">
+            {[
+              '设计学生初筛与面试评分流程，推动信息收集、资格判断与最终录取有序衔接。',
+              '在飞书中搭建自动化，以 AI 辅助客观维度初筛和面试评分汇总。',
+              '管理面试群与入选学员信息，处理放弃、待定和沟通事项。',
+              '制作招募推文、研学手册，参与现场执行、活动回顾与照片整理。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 筛选漏斗（本页特色区块） -->
+        <section class="sec reveal">
+          <div class="eyebrow">筛选机制与数据漏斗</div>
+          <div class="funnel">
+            {funnel.map((f, i) => (
+              <div class="funnel-row" style={`--i:${i}`}>
+                <div class="funnel-bar-wrap">
+                  <div class="funnel-bar" style={`--w:${(f.value / 234) * 100}%`}>
+                    <span class="funnel-value">{f.value} 人</span>
+                  </div>
+                </div>
+                <div class="funnel-label">
+                  {f.label}
+                  {f.note && <span class="funnel-note">（{f.note}）</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="para funnel-desc">
+            筛选不只看单一条件。除"从未出过宁夏""家庭经济困难且具备证明材料"等客观维度外，还重点评估正向动机与参与意愿、主动探索和实践经历、学习表现、基础沟通能力、健康与独立生活能力，以及能否全程参与。
+          </p>
+        </section>
+
+        <!-- 核心挑战 -->
+        <section class="sec reveal">
+          <div class="eyebrow">核心挑战</div>
+          <ul class="challenge-list">
+            {[
+              { lead: '初筛重复劳动', rest: '234 份报名中，家庭困难证明、是否出过宁夏等客观维度逐份人工核对耗时巨大，需要工具化解决。' },
+              { lead: '公平与适配', rest: '不能只按成绩或单一困难标准录取，要综合动机、实践经历、沟通能力等多维判断，复杂个案还需要留出弹性。' },
+              { lead: '异地管理风险', rest: '学生首次远离家乡，自由活动、集合纪律、突发沟通都需前置规则，避免小问题演变成安全事故。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 关键行动 -->
+        <section class="sec reveal">
+          <div class="eyebrow">关键行动</div>
+          <div class="actions">
+            {actions.map((a, i) => (
+              <div class="action-card" style={`--i:${i}`}>
+                <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 class="action-title">{a.title}</h3>
+                  <p class="action-body">{a.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section class="sec reveal">
+          <div class="eyebrow">项目成果</div>
+          <ul class="result-box">
+            {[
+              '从 234 名报名者中完成全流程筛选，15 名学员如期赴上海研学。',
+              '飞书自动化 + AI 辅助初筛落地，显著减少客观维度的重复核对。',
+              '研学项目完整交付：招募推文、研学手册、现场执行、活动回顾全部完成。',
+              '沉淀筛选评分流程与学员管理模板，方法论可复用到其他活动。'
+            ].map((r, i) => (
+              <li style={`--i:${i}`}><span class="tick">✓</span>{r}</li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- 可迁移经验 -->
+        <section class="sec reveal">
+          <div class="eyebrow">可迁移经验</div>
+          <ul class="reflect">
+            {[
+              { lead: '先自动化客观判断，再保留人工判断', rest: '工具适合处理重复、规则明确的初筛工作；涉及动机、成长潜力和个体复杂情况的判断，仍需人工复核。' },
+              { lead: '异地活动的学员管理要前置规则', rest: '自由活动并不意味着管理空白。集合时间、位置、迟到处理和紧急沟通方式应在出发前讲清楚。' },
+              { lead: '每日复盘是营地型活动的动态校准机制', rest: '当活动持续多天时，问题应当天复盘、次日调整，避免小偏差在后续行程中累积。' }
+            ].map((c, i) => (
+              <li style={`--i:${i}`}><b>{c.lead}：</b>{c.rest}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 最底部：下一个项目 -->
+    <nav class="footer-nav-band">
+      <a href="/projects/zhixia-career-program" class="next-link">
+        <span class="nav-label">下一个项目 →</span>
+        <span class="nav-title">志夏青年 · 大学生职通计划</span>
+      </a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .study-page {
+    position: relative;
+    --panel-pink: #f8d7de; /* 浅粉面板 */
+  }
+
+  /* 固定浅粉面板：右侧半屏，滚动全程保持不变 */
+  .pink-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel-pink);
+    z-index: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ============ 放映窗：无边框，照片直接在面板上滚动播放 ============ */
+  .film-window {
+    position: relative;
+    width: min(76%, 600px);
+    height: min(72vh, 540px);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* 胶片带：两组照片循环向上滚动，形成电影放映感 */
+  .film-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: film-roll var(--film-dur, 44s) linear infinite;
+    will-change: transform;
+  }
+
+  /* 悬停暂停播放 */
+  .film-window:hover .film-strip {
+    animation-play-state: paused;
+  }
+
+  .cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.14);
+  }
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  /* 右上圆形返回按钮 */
+  .back-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-text);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.14);
+    transition: transform 0.25s ease;
+  }
+
+  .back-fab:hover {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 左列文字 ============ */
+  .col-text {
+    width: 50%;
+    padding: 0 clamp(28px, 4.5vw, 72px);
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+  }
+
+  .para,
+  .dot-list li,
+  .challenge-list li,
+  .action-body,
+  .result-box li,
+  .reflect li {
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.85;
+  }
+
+  .sec {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 110px) 0;
+  }
+
+  /* 醒目小标题：大号加粗 + 浅粉圆点 */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--panel-pink);
+    flex-shrink: 0;
+  }
+
+  /* 首屏：眉题 / 居中大标题 / 底部导语 */
+  .sec-hero {
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding: 88px 0 56px;
+  }
+
+  .eyebrow-serif {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .hero-block {
+    text-align: center;
+  }
+
+  .big-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .serif-sub {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    color: var(--color-text);
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: clamp(0.85rem, 0.95vw, 0.95rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .para {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  /* 项目信息栏：无边框，靠留白分组 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+  }
+
+  .info-item dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .info-item dd {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .dot-list,
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dot-list li,
+  .challenge-list li {
+    padding-left: 24px;
+    position: relative;
+    font-size: 1.0325rem;
+    line-height: 1.7;
+  }
+
+  .dot-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral);
+  }
+
+  .challenge-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--color-coral);
+    font-size: 0.7rem;
+  }
+
+  .challenge-list b,
+  .reflect b {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* ============ 筛选漏斗：条宽按人数占比递减 ============ */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+
+  .funnel-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .funnel-bar-wrap {
+    width: 100%;
+  }
+
+  .funnel-bar {
+    width: var(--w, 50%);
+    min-width: 64px;
+    background: var(--panel-pink);
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    transition: width 0.4s ease;
+  }
+
+  .funnel-value {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  .funnel-label {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    padding-left: 2px;
+  }
+
+  .funnel-note {
+    color: var(--color-text-tertiary);
+    font-size: 0.82rem;
+  }
+
+  .funnel-desc {
+    font-size: 0.975rem;
+  }
+
+  /* 关键行动：无边框卡片，大号珊瑚色编号 */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .action-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-coral);
+    line-height: 1.05;
+  }
+
+  .action-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  .action-body {
+    font-size: 0.975rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  /* 项目成果：柔和薄荷色底，无描边 */
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 32px;
+    background: var(--color-mint);
+    border-radius: 20px;
+  }
+
+  .result-box li {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tick {
+    color: var(--color-coral);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 复盘：浅色底 + 珊瑚色引导词，去竖线 */
+  .reflect {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 32px;
+    background: var(--color-bg-alt);
+    border-radius: 20px;
+  }
+
+  .reflect li {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .reflect b {
+    color: var(--color-coral);
+  }
+
+  /* 最底部导航带：盖过固定浅粉面板 */
+  .footer-nav-band {
+    position: relative;
+    z-index: 2;
+    background: var(--color-bg);
+    padding: 56px clamp(28px, 4.5vw, 72px) 88px;
+  }
+
+  .next-link {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .next-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(20, 20, 20, 0.14);
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============ 左列文字滚动显现：从上方依次下移入场 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(-44px);
+    transition:
+      opacity 0.75s ease,
+      transform 0.85s cubic-bezier(0.22, 0.68, 0.31, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal [style*='--i'] {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 0.6s ease calc(0.12s + var(--i, 0) * 0.1s),
+      transform 0.7s cubic-bezier(0.22, 0.68, 0.31, 1) calc(0.12s + var(--i, 0) * 0.1s);
+  }
+
+  .reveal.in [style*='--i'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ 手机端：单列，放映窗落到文字下方 ============ */
+  @media (max-width: 960px) {
+    .study-page {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      order: 1;
+    }
+
+    .pink-panel {
+      order: 2;
+      position: static;
+      width: auto;
+      height: 74vh;
+      margin: 0 16px 56px;
+      border-radius: 16px;
+    }
+
+    .film-window {
+      width: min(86%, 480px);
+      height: 78%;
+    }
+
+    .col-text {
+      width: 100%;
+    }
+
+    .big-title {
+      font-size: clamp(1.85rem, 9vw, 2.4rem);
+    }
+
+    .sec {
+      min-height: auto;
+      padding: 56px 0;
+    }
+
+    .sec-hero {
+      min-height: 82dvh;
+      justify-content: center;
+      gap: 28px;
+      padding: 96px 0 48px;
+    }
+  }
+
+  /* 桌面分栏：导语严格收在两行内 */
+  @media (min-width: 961px) {
+    .hero-desc {
+      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+
+  /* 窄分栏（刚过手机断点）：收紧列留白，保证两行放得下全文 */
+  @media (min-width: 961px) and (max-width: 1120px) {
+    .col-text {
+      padding: 0 26px;
+    }
+
+    .hero-desc {
+      max-width: none;
+    }
+  }
+
+  /* 减少动态效果：文字直接显示，胶片停止播放 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal [style*='--i'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .film-strip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // ClientRouter 无刷新换页：astro:page-load 在首次加载和每次换页后都会触发；
+  // 在其他页面运行时查询不到本页元素，自动跳过
+  const initStudyPage = () => {
+    const els = document.querySelectorAll('.study-page .reveal');
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:page-load', initStudyPage);
+</script>
